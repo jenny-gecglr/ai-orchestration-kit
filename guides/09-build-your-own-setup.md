@@ -20,8 +20,8 @@ You do not need Gemini, ChatGPT or NotebookLM to start. With Claude Code and Pyt
 ### Step 1. Get the repository
 
 ```bash
-git clone https://github.com/jenny-gecglr/ai-orchestration-kit-build-your-own-ai-tools.git
-cd ai-orchestration-kit-build-your-own-ai-tools
+git clone https://github.com/jenny-gecglr/ai-orchestration-kit.git
+cd ai-orchestration-kit
 ```
 
 ### Step 2. Try the checker once

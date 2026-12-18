@@ -1,17 +1,47 @@
 # AI Orchestration Kit
 
-![AI Orchestration Kit](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="AI Orchestration Kit" width="770">
 
-> Build your own AI team that spends fewer tokens: one manager, cheap agents for reading, Python for measuring, and you for every decision.
+**Build your own AI team that spends fewer tokens: one manager, cheap agents for reading, Python for measuring, and you for every decision.**
 
 *Guide, with starter templates*
+
+Nine guides, a copy-ready starter folder and worked examples for one way of working: Claude Code as the manager, cheaper agents for the reading, Python for anything that can be counted, and you for every decision.
+
+**Needs:** Claude Code and Python 3 to start. The example below needs only Python; other agents are added when a job needs them.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Manager: Claude Code](https://img.shields.io/badge/manager-Claude%20Code-blueviolet)
 ![Checks: Python](https://img.shields.io/badge/checks-Python-informational)
 ![Approvals: human only](https://img.shields.io/badge/approvals-human%20only-brightgreen)
 
-**Contents:** [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v100) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+## Try it: measure a draft with Python
+
+In this kit, Python does the measuring. The example script checks a text file and prints PASS or FAIL lines:
+
+```bash
+git clone https://github.com/jenny-gecglr/ai-orchestration-kit
+cd ai-orchestration-kit
+python -I -X utf8 examples/measure_before_you_trust.py examples/sample.txt
+```
+
+```
+file: examples/sample.txt
+words: 157
+sentences: 10
+average sentence length: 15.7 words
+longest sentence: 43 words
+most repeated 4-gram: "looked at teams that" x2
+banned phrases checked: 0, found: 0
+
+PASS word count 157 within 50 to 1500
+FAIL longest sentence 43 <= 30 words
+PASS most repeated 4-gram x2 <= 2
+PASS no banned phrase
+RESULT: 3 passed, 1 failed
+```
+
+It exits with code 1, because one check fails on the sample. [See it in action](#see-it-in-action) shows the same script with `--banned` inside a full job.
 
 ## Build your own setup
 
@@ -28,6 +58,8 @@ This repository is meant to be used, not only read. Clone it, open Claude Code i
 | [starter/rules.example.json](starter/rules.example.json) | The rules the checker reads: limits, banned and required phrases |
 
 Claude asks before installing anything and never handles your passwords. Every sign-in stays with you.
+
+**Contents:** [Try it](#try-it-measure-a-draft-with-python) · [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v100) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
 ## See it in action
 
@@ -305,8 +337,8 @@ The main body of the playbook. Read them in order the first time; later, jump to
 Try the script yourself:
 
 ```bash
-git clone https://github.com/jenny-gecglr/ai-orchestration-kit-build-your-own-ai-tools.git
-cd ai-orchestration-kit-build-your-own-ai-tools
+git clone https://github.com/jenny-gecglr/ai-orchestration-kit.git
+cd ai-orchestration-kit
 python examples/measure_before_you_trust.py examples/sample.txt --banned "let's dive in" "in today's world"
 ```
 
