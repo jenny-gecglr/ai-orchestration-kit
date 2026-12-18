@@ -1,0 +1,8 @@
+{
+  "min_words": 50,
+  "max_words": 1500,
+  "max_sentence_words": 30,
+  "max_repeat_4gram": 2,
+  "banned": ["let's dive in", "in today's world"],
+  "required": []
+}
