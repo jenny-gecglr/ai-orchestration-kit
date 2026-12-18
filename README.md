@@ -1,8 +1,8 @@
 # AI Orchestration Kit
 
-<img src="assets/banner.jpg" alt="AI Orchestration Kit" width="770">
+<img src="assets/banner-2.jpg" alt="AI Orchestration Kit" width="770">
 
-**Build your own AI team that spends fewer tokens: one manager, cheap agents for reading, Python for measuring, and you for every decision.**
+**Build your own AI team: one manager, cheap agents for reading, Python for measuring, and you for every decision.**
 
 *Guide, with starter templates*
 
