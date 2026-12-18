@@ -4,6 +4,8 @@
 
 > Build your own AI team that spends fewer tokens: one manager, cheap agents for reading, Python for measuring, and you for every decision.
 
+*Guide, with starter templates*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Manager: Claude Code](https://img.shields.io/badge/manager-Claude%20Code-blueviolet)
 ![Checks: Python](https://img.shields.io/badge/checks-Python-informational)
