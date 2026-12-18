@@ -201,31 +201,69 @@ These are the author's own rules. None of them depends on the kind of work:
 
 ## How one job flows
 
+Overview of the setup the starter folder builds. Only the Python checker runs as code; every other box is a rule written in your `CLAUDE.md` and starter files, which Claude Code follows.
+
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"}}}%%
 flowchart TD
-    A["You ask for a job"] --> B["Claude Code splits it into stages<br/>and writes a brief per stage"]
-    B --> C["Cheap agents read and draft<br/>Gemini, ChatGPT, small Claude"]
-    C --> D{"Python measures<br/>everything measurable"}
-    D -- "does not pass" --> E["Fix and measure again<br/>at most 2 rounds"]
-    E --> D
-    D -- "passes" --> F["Mid-size Claude checks<br/>only what Python cannot"]
-    F --> G["Claude Code compares<br/>against the source"]
-    G --> H{"You decide"}
-    H -- "approve" --> I["Next stage, or publish"]
-    H -- "change" --> B
-    E -- "still open after 2 rounds" --> J["Short report to you"]
-    J --> H
+    IN["Your job request and source files"]
+    CFG["CLAUDE.md, team.md and rules file, built from starter/"]
+    MGR["Claude Code manager splits the job into stages and tracks gates in stage-gates.md"]
+    BRF["One brief per agent from agent-brief.md, naming its rule file"]
+    BCK{"Brief ready? Fields filled, inputs exist, no private material for Gemini or ChatGPT"}
+    GEM["Gemini via agy: wide reading, never checks"]
+    GPT["ChatGPT via codex exec: reading and drafts, never checks"]
+    SML["Small Claude model: mechanical work and handoff summary"]
+    TMO["No output after 3 minutes: same job to another agent"]
+    PY{"check_numbers.py reads rules.example.json and prints PASS or FAIL"}
+    ERR["Exit code 2: input problem, fix the file or the rules"]
+    FIX["FAIL goes back to the producer, at most 2 rounds"]
+    REP["Still open after 2 rounds: short report to you"]
+    MID["Mid-size Claude checks only what Python cannot measure, otherwise unverified"]
+    SRC["Manager compares the result with the source files"]
+    ASK["Always ask first: spending, publishing, deletion, final version, large model, installing"]
+    YOU{"You decide: approve, change or drop"}
+    OUT["Approved output, then the next stage"]
+    DEC["Decisions file: one line per decision with its reason"]
+    HND["handoff-note.md at about 80 percent context"]
+
+    IN --> MGR
+    CFG --> MGR
+    MGR --> BRF
+    BRF --> BCK
+    BCK -- "not ready" --> BRF
+    BCK -- "ready" --> GEM
+    BCK -- "ready" --> GPT
+    BCK -- "ready" --> SML
+    GEM -.-> TMO
+    GPT -.-> TMO
+    GEM --> PY
+    GPT --> PY
+    SML --> PY
+    PY -- "exit 2" --> ERR
+    PY -- "exit 1" --> FIX
+    FIX --> PY
+    FIX -- "after round 2" --> REP
+    PY -- "exit 0" --> MID
+    MID --> SRC
+    SRC --> ASK
+    ASK --> YOU
+    REP --> YOU
+    YOU -- "change" --> MGR
+    YOU -- "approve" --> OUT
+    MGR -.-> DEC
+    MGR -.-> HND
+
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cAsk fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
-    classDef cGate fill:#A3787B,stroke:#C7B3A3,color:#1D0C15,stroke-width:1.5px
-    classDef cTool fill:#8F8E66,stroke:#C7B3A3,color:#1D0C15,stroke-width:1.5px
+    classDef cGate fill:#4D1C2C,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
     classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
-    class A,B,G cBase
-    class H cAsk
-    class D cGate
-    class C,E,F cTool
-    class I,J cOut
+    classDef cAgent fill:#1F3026,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    class IN,CFG,MGR,BRF,SRC,TMO,ERR,FIX cBase
+    class GEM,GPT,SML,MID cAgent
+    class PY cTool
+    class BCK,ASK,YOU cGate
+    class OUT,DEC,HND,REP cOut
 ```
 
 In words:
