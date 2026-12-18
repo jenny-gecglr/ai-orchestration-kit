@@ -1,6 +1,6 @@
 # Worked example: the author's production process
 
-This is the author's own process, shown as one example of the method. The author makes narrated explainer videos, and this is the job where the playbook was built and measured. You do not need any interest in video to use the playbook; read this page to see every guide working together on one long, real job.
+This is the author's own process, shown as one example of the method. This is the author's own process for one long media production job. You do not need any interest in video to use the playbook; read this page to see every guide working together on one long, real job.
 
 [Back to the README](../README.md)
 
@@ -65,10 +65,10 @@ Gemini through `agy` can watch a **local** video file. It cannot watch a link to
 1. **Get a low resolution local copy.**
 
    ```bash
-   yt-dlp -f "bv*[height<=480]+ba/b[height<=480]" -o reference.mp4 "<link you are allowed to download>"
+   yt-dlp -f "bv*[height<=480]+ba/b[height<=480]" --merge-output-format mp4 -o reference.mp4 "<link you are allowed to download>"
    ```
 
-2. **Cut it into pieces of about 4 minutes 20 seconds** (260 seconds). A single 21-minute piece timed out; pieces of this length finished in about 3 to 10 minutes each.
+2. **Cut it into pieces of about 4 minutes 20 seconds** (260 seconds). A single 21-minute piece timed out; pieces of this length finished, each taking about 3 to 10 minutes.
 
    ```bash
    mkdir pieces
@@ -85,6 +85,7 @@ Gemini through `agy` can watch a **local** video file. It cannot watch a link to
 4. **Measure instead of trusting.** A small Claude model pulls sample frames and compares them with the table rows; ffmpeg measures the audio:
 
    ```bash
+   mkdir frames
    ffmpeg -i reference.mp4 -vf fps=1/30 frames/f%04d.jpg
    ffmpeg -i reference.mp4 -af volumedetect -f null -
    ffmpeg -i reference.mp4 -af silencedetect=noise=-40dB:d=1 -f null -
@@ -110,7 +111,7 @@ The voice-over is generated with a TTS service, and word-level timestamps (the s
 
 Images are made after a small trial is approved. They are then upscaled to 4K in a Google Colab GPU session with Real-ESRGAN x4, through a Drive folder hand-off: the images go into a Drive folder, the Colab session writes the 4K results back to Drive, and the 4K files are never stored on the local disk. See [batch-upscale-to-4k-use-google-colab-gpu](https://github.com/jenny-gecglr/batch-upscale-to-4k-use-google-colab-gpu). How the author builds a set of images that must match a real object is shown in the [3D object set example](3d-object-set-worked-example.md).
 
-Each scene that needs animation gets one code-based tool, chosen from a short decision table: Python and ffmpeg by default, Manim for formulas, PixiJS for particles, Rapier for falling objects and physics, Three.js for a 3D orbit. Frames are drawn as a pure function of time, so every frame can be made again exactly, and there is a preview before any render. See [pick-the-right-animation-tool](https://github.com/jenny-gecglr/pick-the-right-animation-tool).
+Each scene that needs animation gets one code-based tool, chosen from a short decision table: Python and ffmpeg by default, Manim for formulas, PixiJS for particles, Rapier for falling objects, Three.js for a 3D orbit. Frames are drawn as a pure function of time, so every frame can be made again exactly, and there is a preview before any render. See [pick-the-right-animation-tool](https://github.com/jenny-gecglr/pick-the-right-animation-tool).
 
 ## Edit and render
 
@@ -133,7 +134,7 @@ Each scene that needs animation gets one code-based tool, chosen from a short de
 3. One ChatGPT conversation per video; a new conversation only after a problem in the current one.
 4. Files are uploaded by finding the hidden file input in the page and passing the file path with the browser tool.
 5. Before a prompt is pasted through the clipboard, the clipboard is read back and checked, because another session may share it.
-6. Python measures the result: text size and position, the share of the picture taken by the figure, brightness and colour tone against the reference image, and readability at a small size (168x94 pixels). Colour and layout ratios copied from a proven reference are measured, not guessed.
+6. Python measures the result: text size and position, the share of the picture taken by the figure, brightness and colour tone against the reference image, and readability at a small size (168x94 pixels). Colour and brightness are measured against the reference image, not guessed.
 7. **Hand test:** with the title hidden, the cover must still explain the topic.
 8. When Gemini generates an image, the author checks every run that the label "Creating your image with Nano Banana 3" appears, to be sure of the model.
 

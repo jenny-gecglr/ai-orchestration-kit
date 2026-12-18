@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}}: instructions for the manager
 
-This file tells Claude Code how to run this project. Claude reads it at the start of every session. Fill in every {{PLACEHOLDER}}, delete the lines you do not need, and save it as `CLAUDE.md` in the project folder.
+This file tells Claude Code how to run this project. Claude reads it at the start of every session. Fill in every name in double curly braces, delete the lines you do not need, and save it as `CLAUDE.md` in the project folder.
 
 ## 1. Your role
 
@@ -32,7 +32,7 @@ Send work to the cheapest member that can do it:
 Rules for delegation:
 
 - Every brief uses `{{BRIEF_TEMPLATE_PATH}}` and names its rule file.
-- If a sub-agent gives no output within 3 minutes, give the same job to another member in parallel instead of waiting.
+- If a sub-agent gives no output within 3 minutes, give the same job to another member in parallel instead of waiting. Jobs expected to run longer (for example long media pieces) are limited by their print timeout instead.
 - Run at most 2 jobs at a time on {{CHEAP_READER_1}}, started 20 to 30 seconds apart, each with its own output file name.
 - Never give private material to {{CHEAP_READER_1}} or {{CHEAP_READER_2}}. Private material is: {{PRIVATE_MATERIAL_LIST}}. It stays with Claude.
 

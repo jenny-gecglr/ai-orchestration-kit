@@ -41,7 +41,7 @@ def split_sentences(text):
 
 
 def words_of(text):
-    return re.findall(r"[A-Za-z0-9']+", text.lower())
+    return re.findall(r"[\w']+", text.lower())
 
 
 def main():

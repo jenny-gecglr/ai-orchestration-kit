@@ -9,7 +9,7 @@
 ![Checks: Python](https://img.shields.io/badge/checks-Python-informational)
 ![Approvals: human only](https://img.shields.io/badge/approvals-human%20only-brightgreen)
 
-**Contents:** [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v100) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+**Contents:** [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v100) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
 ## Build your own setup
 
@@ -155,9 +155,9 @@ More terms are explained in [docs/glossary.md](docs/glossary.md).
 These are the author's own rules. None of them depends on the kind of work:
 
 - **The producer is never the checker.** Whatever a cheap agent makes is checked by someone else: Python first, then a mid-size Claude model only for what Python cannot measure.
-- **Models never approve each other.** A checkmark comes only from the output of check code. If there is no code for an item, it stays marked "unverified".
+- **Models never approve each other.** A checkmark comes only from the output of check code. An item the manager compared with its source is labelled "checked against the source", and anything else stays "unverified".
 - **Two verification rounds at most.** After two rounds, the remaining issue goes to you as a short report instead of another loop.
-- **Three minutes, then move on.** If a sub-agent gives no output within 3 minutes, the same job goes to another agent in parallel instead of waiting.
+- **Three minutes, then move on.** If a sub-agent gives no output within 3 minutes, the same job goes to another agent in parallel instead of waiting. Jobs that are expected to run longer, such as long media pieces, are limited by their print timeout instead.
 - **Rules live in files.** Every brief names its rule file. The agent reports every change with the rule behind it, and when no rule exists it stops and asks.
 - **Your words stay yours.** An agent never rewrites your own titles or texts. It may only suggest.
 - **Private stays private.** Personal material is never given to Gemini or ChatGPT. It stays with Claude.
@@ -339,11 +339,12 @@ You do not need every member to start. Claude Code and Python are enough for the
 | Python 3 | Every measurable check | `python --version` | python.org, then open a new terminal |
 | Gemini through `agy` | Reading files, images and media | `agy --help` | Google's Antigravity site; sign in with your Google account yourself |
 | Codex CLI | ChatGPT for reading, drafts, second opinions | `codex --version` | OpenAI's Codex CLI (npm package `@openai/codex`), then sign in yourself |
-| NotebookLM MCP (`nlm` CLI) | Transcripts, summaries, reading | `nlm --help` | `uv tool install notebooklm-mcp-cli`, then `nlm login` (you sign in to Google yourself) |
+| NotebookLM MCP (`nlm` CLI) | Transcripts, summaries, reading | `nlm --help` | A community package, not made by Google. Needs `uv` (astral.sh/uv), then `uv tool install notebooklm-mcp-cli` and `nlm login` (you sign in to Google yourself; the login session is stored on your machine) |
+| yt-dlp (optional) | Downloading a low resolution copy of a video you are allowed to download | `yt-dlp --version` | Ask first; see the yt-dlp project page |
 | ffmpeg (optional) | Cutting large media files into pieces, measuring audio | `ffmpeg -version` | ffmpeg.org, then add it to your PATH |
 | Chrome with Claude's browser extension (optional) | Working in browser tools such as ChatGPT image drawing | Open Chrome | Chrome Web Store; sign in to each site yourself |
 
-The author works on Windows 11. The commands are the same on other systems, except where a path is involved.
+The author works on Windows 11. The shell examples are written for bash (Git Bash or WSL on Windows); Guide 06 also shows a PowerShell version.
 
 ## Setup check on first run
 
@@ -352,7 +353,7 @@ When you start using this playbook in Claude Code, ask Claude to check the setup
 1. Claude runs the check commands from the table above and lists what is present and what is missing.
 2. For each missing tool, Claude says what it is needed for and which guides depend on it, and **asks before installing anything**.
 3. Claude never types, asks for or stores a password. Every sign-in, including Google sign-in for Gemini and NotebookLM, stays with you, and so do phone approvals.
-4. Claude runs `python examples/measure_before_you_trust.py examples/sample.txt` once to show that Python checks work on your machine.
+4. Claude runs `python examples/measure_before_you_trust.py examples/sample.txt` once to show that Python checks work on your machine. Exit code 1 and one FAIL line are expected on the sample.
 5. Claude sends one tiny test to each agent you want to use, for example `codex exec --skip-git-repo-check -m gpt-6.3-astra "Reply with one word: ready"`, and reports which members answered.
 6. Claude tells you what you can do with the members you have.
 

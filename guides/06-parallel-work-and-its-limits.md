@@ -33,15 +33,15 @@ Running agents in parallel saves waiting time, but only up to a point. Past that
    In PowerShell:
 
    ```powershell
-   $a = Start-Job { agy -p (Get-Content brief-piece01.txt -Raw) --add-dir ./piece01 --print-timeout 600s > out-piece01-gemini.md }
+   $a = Start-Job { Set-Location $using:PWD; agy -p (Get-Content brief-piece01.txt -Raw) --add-dir ./piece01 --print-timeout 600s | Out-File -Encoding utf8 out-piece01-gemini.md }
    Start-Sleep -Seconds 25
-   $b = Start-Job { agy -p (Get-Content brief-piece02.txt -Raw) --add-dir ./piece02 --print-timeout 600s > out-piece02-gemini.md }
+   $b = Start-Job { Set-Location $using:PWD; agy -p (Get-Content brief-piece02.txt -Raw) --add-dir ./piece02 --print-timeout 600s | Out-File -Encoding utf8 out-piece02-gemini.md }
    Wait-Job $a, $b
    ```
 
    When one finishes, start the next piece. Never more than two on the same agent.
 4. **Use a different agent for a third lane.** If you need more speed, the third job goes to another member (for example ChatGPT through `codex exec`), not to a third Gemini job.
-5. **Watch for silence.** If a job has written nothing after 3 minutes, start the same brief on another agent. Keep whichever result arrives first and passes the checks.
+5. **Watch for silence.** For ordinary jobs, if a job has written nothing after 3 minutes, start the same brief on another agent. Keep whichever result arrives first and passes the checks.
 6. **Check every output.** Python confirms that every piece has an output file, that none is empty, and that the expected shape is there (for example, a table with at least N rows).
 7. **Run only the missing pieces again.** Do not rerun the whole batch because one piece came back empty.
 
@@ -72,7 +72,7 @@ For a long audio or video file, ffmpeg cuts it into pieces of a fixed length wit
 ffmpeg -i input.mp4 -c copy -f segment -segment_time 260 -reset_timestamps 1 piece%03d.mp4
 ```
 
-Times inside each piece then start at zero; add the piece's start time back when you merge the results.
+Times inside each piece then start at zero; add the piece's start time back when you merge the results. Cutting without re-encoding (`-c copy`) happens at keyframes, so the pieces are not exactly the same length: read each piece's real duration with `ffprobe` before you add times.
 
 ## Checks
 

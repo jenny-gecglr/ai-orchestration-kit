@@ -11,7 +11,7 @@ Every stage of a job gets the cheapest member that can do it well. The main sess
 Four habits carry this:
 
 1. **Cheap agents read first.** Reading, scanning, summarizing and first-pass analysis go to the cheapest capable agent: Gemini through `agy -p`, ChatGPT through `codex exec`, or the smallest Claude model.
-2. **The 3 minute rule.** If a sub-agent gives no output within 3 minutes, the manager does not wait. It gives the same job to another agent in parallel.
+2. **The 3 minute rule.** For ordinary jobs (long media pieces are limited by their print timeout instead), if a sub-agent gives no output within 3 minutes, the manager does not wait. It gives the same job to another agent in parallel.
 3. **The large model only for lasting output.** A kit, a master prompt, final creative writing or repository text: work you will keep and reuse. Everything else is small or mid-size.
 4. **Ask before the large model.** The manager says what it wants the large model for, and waits for your yes.
 

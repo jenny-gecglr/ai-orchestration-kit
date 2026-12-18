@@ -125,7 +125,7 @@ If any of these steps is skipped, say so. The setup gets better every time you c
 |---|---|---|
 | Codex CLI | OpenAI's Codex CLI (npm package `@openai/codex`) | Yourself, with your ChatGPT account |
 | Gemini via `agy` | Google's Antigravity site | Yourself, with your Google account |
-| NotebookLM MCP | `uv tool install notebooklm-mcp-cli` | `nlm login`, you sign in yourself |
+| NotebookLM MCP | A community package that needs `uv` (astral.sh/uv): `uv tool install notebooklm-mcp-cli` | `nlm login`, you sign in yourself; the login session is stored on your machine |
 | ffmpeg (for media files) | ffmpeg.org, then add it to your PATH | none |
 
 After installing, test each new member with one tiny job, for example:

@@ -42,7 +42,7 @@ Gemini and ChatGPT are therefore used for what they are good at, reading, watchi
 2. **Write the "never does" column first.** For every member except Python and you, it starts with "check, score or approve".
 3. **Mark what may see private material.** In the author's setup, private or personal material never goes to Gemini or ChatGPT. It stays with Claude.
 4. **Put the team file in the manager's start-up reading.** [starter/CLAUDE.md.template](../starter/CLAUDE.md.template) lists it as one of the three files every session reads first.
-5. **Test each member once.** Send each one a tiny job and check it answers. The author's first test of the Codex CLI was a one-word reply:
+5. **Test each member once.** Send each one a tiny job and check it answers. The author tested the Codex CLI with a one-word reply:
 
    ```bash
    codex exec --skip-git-repo-check -m gpt-6.3-astra "Reply with one word: ready"

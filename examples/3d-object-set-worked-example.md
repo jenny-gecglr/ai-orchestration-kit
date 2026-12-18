@@ -1,6 +1,6 @@
 # Worked example: a 3D-style reference set of one object
 
-The author's own process, shown as one example of the method: building a full set of 3D-style images of one real object for a documentary-style explainer, where every part must match real sources.
+The author's own process, shown as one example of the method: building a full set of 3D-style images of one real object for an explainer project, where every part must match real sources.
 
 [Back to the README](../README.md)
 
@@ -36,9 +36,9 @@ For one object this came to about 35 images.
 ## Steps
 
 1. **Study the best example of the style first**, then write down the complete set (the table above) before making anything.
-2. **Collect real references.** Text-only descriptions are not enough: objects generated from text alone did not match the real manual (in one case, a 1944 manual showed a different pressure tank and gun than the generated version).
+2. **Collect real references.** Text-only descriptions are not enough: objects generated from text alone did not match the real manual (in one case, the original manual showed a different part than the generated version).
 3. **Build the source table.** Every part has a source id, document, figure and file. A part without a source is never invented; it is flagged to the author.
-4. **Make one trial image** of the object on a plain, empty ground and wait for approval. Objects placed inside a detailed setting looked worse than on a plain ground (an aircraft in the air, a tank on empty terrain, a simple background).
+4. **Make one trial image** of the object on a plain, empty ground and wait for approval. Objects placed inside a detailed setting looked worse than on a plain, empty ground.
 5. **Make the full set** only after the trial is approved.
 6. **Check with Python** for everything measurable.
 7. **Write the visual comparison** side by side into the report, because Python cannot judge likeness.

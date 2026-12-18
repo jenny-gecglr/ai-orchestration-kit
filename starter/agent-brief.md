@@ -33,9 +33,8 @@ Started: {{date and time}}        Output file: {{unique file name for this job}}
 
 6. REPORT FORMAT
    For every change or claim, give:
-   - what: {{the change or the claim}}
-   - where: {{file and line, or section}}
-   - rule: {{the rule from the rule file behind it, by number or quote}}
+   - what: {{the change or the claim}} | where: {{file and line, or section}} | rule: {{the rule from the rule file behind it, by number or quote}}
+   One line per change or claim.
    End with a list of anything you could not do, and why.
 
 7. STOP AND ASK
