@@ -10,6 +10,8 @@ Nine guides, a copy-ready starter folder and worked examples for one way of work
 
 **Needs:** Claude Code and Python 3 to start. The example below needs only Python; other agents are added when a job needs them.
 
+**Tested with:** Python 3.12 on Windows 11. The shell examples are written for bash (Git Bash or WSL on Windows).
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Manager: Claude Code](https://img.shields.io/badge/manager-Claude%20Code-blueviolet)
 ![Checks: Python](https://img.shields.io/badge/checks-Python-informational)
