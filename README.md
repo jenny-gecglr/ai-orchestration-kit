@@ -61,7 +61,7 @@ This repository is meant to be used, not only read. Clone it, open Claude Code i
 
 Claude asks before installing anything and never handles your passwords. Every sign-in stays with you.
 
-**Contents:** [Try it](#try-it-measure-a-draft-with-python) · [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v100) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+**Contents:** [Try it](#try-it-measure-a-draft-with-python) · [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v110) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
 ## See it in action
 
@@ -123,9 +123,9 @@ RESULT: 2 passed, 2 failed
 | Findings list | Gemini through `agy` | The manager, against the source files | Each finding matched to a passage in its file |
 | Final summary | The manager, from the checked parts | You | Your yes |
 
-## What's new in v1.0.0
+## What's new in v1.1.0
 
-- First release: nine guides that teach the method step by step, the seven rules, pitfalls and fixes, a copy-ready starter folder with a bootstrap prompt, a measuring script you can run today, a glossary, token habits, and worked examples, including the author's own production process.
+- **Searching goes to Gemini first.** Every web search, deep searches included, now has a named owner: Gemini through `agy`. The manager starts it, checks the returned addresses briefly and writes up the result, and uses its own web search only when Gemini finds nothing. The large model never hunts for sources or photos. The rule is in [Guide 04](guides/04-choosing-the-model-per-stage-and-controlling-cost.md), [Guide 08](guides/08-reading-and-research-pipeline.md), the pitfalls list and the starter files (`team.md`, `CLAUDE.md.template`).
 
 Earlier versions: see the GitHub Releases page.
 
@@ -168,7 +168,7 @@ The manager is Claude Code. Each member has one job and one thing it never does.
 | Who | Strengths | Never does | Cost level | How it is called |
 |---|---|---|---|---|
 | **Claude Code** (the manager) | Splits work into stages, writes briefs, tracks gates, does the final check against the source, presents results | Decides for you; deletes, publishes or spends credits without asking | Depends on the model size of the session | The terminal session you talk to |
-| **Gemini** | Reads files, images and local media files, reports what it sees | Checks, scores or approves anything | Low: covered by your Google plan, used for wide reading | `agy -p "task" --add-dir <folder> --print-timeout 600s` |
+| **Gemini** | Reads files, images and local media files, runs every web search and deep search, reports what it sees | Checks, scores or approves anything | Low: covered by your Google plan, used for wide reading | `agy -p "task" --add-dir <folder> --print-timeout 600s` |
 | **ChatGPT (text)** | Reads, drafts, gives a second opinion | Checks, scores or approves anything | Low: covered by your ChatGPT plan, used for wide reading | `codex exec --skip-git-repo-check -m gpt-6.3-astra "task"` |
 | **ChatGPT (images)** | Draws images from a written brief and attached reference images | Checks, scores or approves anything | Covered by your ChatGPT plan | ChatGPT in Chrome, driven by Claude's browser extension |
 | **NotebookLM** | Transcripts, summaries, answering questions about long sources | Stands in for the source: its summaries are labelled as summaries | Low: covered by your Google account | MCP tools such as `notebook_list`, `notebook_get`, `notebook_query` |
@@ -196,6 +196,7 @@ These are the author's own rules. None of them depends on the kind of work:
 - **Three minutes, then move on.** If a sub-agent gives no output within 3 minutes, the same job goes to another agent in parallel instead of waiting. Jobs that are expected to run longer, such as long media pieces, are limited by their print timeout instead.
 - **Rules live in files.** Every brief names its rule file. The agent reports every change with the rule behind it, and when no rule exists it stops and asks.
 - **Your words stay yours.** An agent never rewrites your own titles or texts. It may only suggest.
+- **Searching goes to Gemini first.** Web searches and deep searches for sources, facts, dates, objects and photos are run by Gemini. The manager checks the addresses and writes up the result; it searches itself only when Gemini finds nothing. Search wording never contains private material.
 - **Private stays private.** Personal material is never given to Gemini or ChatGPT. It stays with Claude.
 - **Long jobs survive a full context.** Near 80 percent of the context window, the manager hands over to a fresh conversation through a checked note, with the summary drafted by the smallest model.
 - **Memory lives in plain files.** Decisions, rules and lessons are kept in markdown notes that every new session reads first.
@@ -283,7 +284,7 @@ In words:
 
 Each rule comes with the reason it exists. The guides go further, with steps and examples.
 
-1. **Cheapest capable agent first.** Reading, scanning, summarizing and first-pass analysis go to Gemini, ChatGPT or the smallest Claude model. The main session only does the final check against the source.
+1. **Cheapest capable agent first.** Reading, scanning, summarizing, first-pass analysis and every web search go to Gemini, ChatGPT or the smallest Claude model (searches: Gemini first). The main session only does the final check against the source.
    *Why:* reading is the biggest part of most jobs, and it rarely needs the strongest model. Keeping the large model for judgement keeps its context clear and the cost down, and a cheap first pass is still checked later, so little is lost. ([Guide 04](guides/04-choosing-the-model-per-stage-and-controlling-cost.md))
 
 2. **Producer is never the checker.** Someone other than the maker checks the work.
@@ -310,6 +311,7 @@ Each rule comes with the reason it exists. The guides go further, with steps and
 |---|---|---|
 | Mechanical work: renaming, moving, formatting, sampling | Small Claude model | No |
 | Wide reading: scanning, first summaries, transcripts | Gemini via `agy`, ChatGPT via Codex CLI, NotebookLM | No, unless the material is private (then it stays with Claude) |
+| Web search and deep search: sources, facts, dates, objects, photos | Gemini via `agy` | No, unless the question would reveal private material |
 | Handoff summaries | Small Claude model, then checked by the main session | No |
 | Everyday work, and checks Python cannot do | Mid-size Claude model | No |
 | Anything measurable | Python | No |
@@ -344,6 +346,7 @@ Each line is a rule the setup now follows, with the reason behind it. The full l
 | One part keeps coming out weak | Leave it unused and show what you have | Regenerating without end costs time and credits without a better result |
 | A tool can run more than one model | Check on every run which model actually answered | The model in use is not always the one you expect |
 | Pasting through the clipboard while other sessions run | Read the clipboard back and compare before pasting | Another session can overwrite a shared clipboard |
+| A job needs facts, sources or photos from the web | Send the search to Gemini first; check the addresses it returns; search yourself only if it finds nothing | The author finds Google's search better for this, the search itself runs outside the main session so only the short result comes back, and the large model should not spend its limit on hunts |
 | A sub-agent goes quiet | After 3 minutes, give the same job to another agent in parallel | Waiting on a silent job blocks the whole line |
 | A rule changes | Change the instruction file and its checker in the same job, then run the checker's self-test | A checker that lags behind keeps passing drafts that break the new rule |
 | The conversation is getting full | Hand over at about 80 percent with a checked note | A crowded context makes the session slow and forgetful |
@@ -411,7 +414,7 @@ You do not need every member to start. Claude Code and Python are enough for the
 |---|---|---|---|
 | Claude Code | The manager | `claude --version` | Follow Anthropic's Claude Code install guide, then sign in |
 | Python 3 | Every measurable check | `python --version` | python.org, then open a new terminal |
-| Gemini through `agy` | Reading files, images and media | `agy --help` | Google's Antigravity site; sign in with your Google account yourself |
+| Gemini through `agy` | Reading files, images and media, web searches | `agy --help` | Google's Antigravity site; sign in with your Google account yourself |
 | Codex CLI | ChatGPT for reading, drafts, second opinions | `codex --version` | OpenAI's Codex CLI (npm package `@openai/codex`), then sign in yourself |
 | NotebookLM MCP (`nlm` CLI) | Transcripts, summaries, reading | `nlm --help` | A community package, not made by Google. Needs `uv` (astral.sh/uv), then `uv tool install notebooklm-mcp-cli` and `nlm login` (you sign in to Google yourself; the login session is stored on your machine) |
 | yt-dlp (optional) | Downloading a low resolution copy of a video you are allowed to download | `yt-dlp --version` | Ask first; see the yt-dlp project page |

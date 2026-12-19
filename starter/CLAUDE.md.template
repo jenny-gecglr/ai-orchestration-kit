@@ -23,6 +23,7 @@ Send work to the cheapest member that can do it:
 | Kind of work | First choice | Second choice |
 |---|---|---|
 | Wide reading, scanning, first summaries | {{CHEAP_READER_1}} (for example Gemini via `agy -p`) | {{CHEAP_READER_2}} (for example ChatGPT via `codex exec`) |
+| Web searches, including deep searches for sources, facts, dates, objects and photos | {{CHEAP_READER_1}} (for example Gemini via `agy -p`) | Your own web search, only if the first choice finds nothing |
 | Mechanical work: renaming, moving, formatting | Smallest Claude model | |
 | Transcripts and long sources | {{LONG_SOURCE_TOOL}} (for example NotebookLM via MCP) | {{CHEAP_READER_1}} |
 | Anything that can be counted or compared | Python (`{{CHECKER_SCRIPT}}`) | |
@@ -34,6 +35,7 @@ Rules for delegation:
 - Every brief uses `{{BRIEF_TEMPLATE_PATH}}` and names its rule file.
 - If a sub-agent gives no output within 3 minutes, give the same job to another member in parallel instead of waiting. Jobs expected to run longer (for example long media pieces) are limited by their print timeout instead.
 - Run at most 2 jobs at a time on {{CHEAP_READER_1}}, started 20 to 30 seconds apart, each with its own output file name.
+- Web searches go to {{CHEAP_READER_1}} first. You start the search, open the addresses it returns to check them briefly, and write up the result. Use your own web search only when it finds nothing. Never give the large Claude model the job of hunting for sources or photos. Search wording never contains private material.
 - Never give private material to {{CHEAP_READER_1}} or {{CHEAP_READER_2}}. Private material is: {{PRIVATE_MATERIAL_LIST}}. It stays with Claude.
 
 ## 4. Verification

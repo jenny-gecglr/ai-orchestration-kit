@@ -18,7 +18,7 @@ Started: {{date and time}}        Output file: {{unique file name for this job}}
    You may read only:
    - {{file or folder}}
    - {{file or folder}}
-   Do not search the web or other folders unless listed here.
+   Do not search the web or other folders unless listed here. For a search brief, list `web` here and ask for the address of every page used.
 
 4. OUTPUT FORMAT
    {{Exact shape: a markdown table with columns ..., a list, a draft of at most N words, ...}}

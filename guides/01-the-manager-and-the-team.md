@@ -15,7 +15,7 @@ Every member gets two things in writing: **what it does** and **what it never do
 | Role | Who plays it in the author's setup | What it does | What it never does |
 |---|---|---|---|
 | Manager | Claude Code, the session you talk to | Splits the job into stages, writes briefs, tracks gates, compares results with the source, presents them | Decides for you; deletes, publishes or spends credits without asking |
-| Wide reader | Gemini through `agy`, ChatGPT through the Codex CLI | Reads many files quickly, makes first summaries and first drafts | Checks, scores or approves anything |
+| Wide reader | Gemini through `agy`, ChatGPT through the Codex CLI | Reads many files quickly, runs every web search and deep search, makes first summaries and first drafts | Checks, scores or approves anything |
 | Long source reader | NotebookLM through MCP | Transcripts, summaries of long documents, answers about a source | Stands in for the source; its summaries are labelled as summaries |
 | Drawer | ChatGPT in Chrome | Draws images from a brief and reference images | Checks, scores or approves anything |
 | Mechanic | The smallest Claude model | Renaming, moving, formatting, sampling, handoff summaries | Lasting or creative output |

@@ -16,7 +16,7 @@ How to fill it in:
 | Small Claude model | Mechanical work, handoff summaries | Lasting or creative output | Yes | Sub-agent | {{...}} |
 | Mid-size Claude model | Everyday work, checks Python cannot do | Approves its own work | Yes | Sub-agent | {{...}} |
 | Large Claude model | Lasting output only | Runs without my yes | Yes | Sub-agent, after I approve | {{...}} |
-| Gemini | Wide reading of files, images, media | Check, score or approve | No | `agy -p "task" --add-dir <folder> --print-timeout 600s` | {{...}} |
+| Gemini | Wide reading of files, images, media; every web search and deep search | Check, score or approve | No | `agy -p "task" --add-dir <folder> --print-timeout 600s` | {{...}} |
 | ChatGPT (text) | Reading, drafts, second opinions | Check, score or approve | No | `codex exec --skip-git-repo-check -m {{MODEL}} "task"` | {{...}} |
 | NotebookLM | Transcripts, summaries of long sources | Stand in for the source | No | MCP tools `notebook_list`, `notebook_get`, `notebook_query` | {{...}} |
 | Python | Everything measurable | Judge taste or meaning | Yes (runs locally) | `python starter/check_numbers.py <file> --rules <rules.json>` | Free |

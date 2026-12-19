@@ -10,6 +10,7 @@ Tokens are the units AI services count and charge for. Every word a model reads 
 |---|---|---|
 | Send wide reading to a cheap agent first, not to the main session | Cheap agents do the reading; the main session only does the final check against the source | [04](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
 | Give readers only the files they need | The brief's "allowed inputs" field keeps everything else out | [02](../guides/02-delegating-with-a-brief.md) |
+| Send web searches to Gemini first, not to the main session | The search runs outside your main conversation; only the short result comes back | [08](../guides/08-reading-and-research-pipeline.md) |
 | Ask readers for findings with references, not long retellings | A short, fixed output format is cheaper to read and easy to check | [08](../guides/08-reading-and-research-pipeline.md) |
 | Use NotebookLM for long sources and ask it set questions | The long source is read outside your main conversation | [08](../guides/08-reading-and-research-pipeline.md) |
 | Cut large inputs into pieces | A piece that times out is lost work; small pieces finish | [06](../guides/06-parallel-work-and-its-limits.md) |

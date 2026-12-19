@@ -8,12 +8,13 @@
 
 Every stage of a job gets the cheapest member that can do it well. The main session, which is usually the most expensive context you have, keeps its attention for planning, the final check against the source, and talking to you.
 
-Four habits carry this:
+Five habits carry this:
 
 1. **Cheap agents read first.** Reading, scanning, summarizing and first-pass analysis go to the cheapest capable agent: Gemini through `agy -p`, ChatGPT through `codex exec`, or the smallest Claude model.
 2. **The 3 minute rule.** For ordinary jobs (long media pieces are limited by their print timeout instead), if a sub-agent gives no output within 3 minutes, the manager does not wait. It gives the same job to another agent in parallel.
 3. **The large model only for lasting output.** A kit, a master prompt, final creative writing or repository text: work you will keep and reuse. Everything else is small or mid-size.
 4. **Ask before the large model.** The manager says what it wants the large model for, and waits for your yes.
+5. **Searching goes to Gemini first.** Every web search, including deep searches for sources, facts, dates, objects and photos, is run by Gemini through `agy -p`. The author's reasons: Google's search works better for this, and the search itself runs outside the main session, so only the short result comes back. The manager only starts the search, opens the addresses it returns to check them briefly, and writes up the result. Its own web search is used only when Gemini finds nothing. The large model is never given the job of hunting for sources or photos. Search wording never contains private material.
 
 And one boundary that is not about cost: **private material never leaves.** Personal material is never given to Gemini or ChatGPT. It stays with Claude.
 
@@ -23,6 +24,7 @@ And one boundary that is not about cost: **private material never leaves.** Pers
 |---|---|---|---|
 | Mechanical: rename, move, format, sample, merge lists | Small Claude model | No | "Merge these two lists, keep the file references" |
 | Wide reading and first summaries | Gemini, ChatGPT via Codex, NotebookLM | No, unless private | "Read these files, list findings with references" |
+| Web search and deep search: sources, facts, dates, objects, photos | Gemini through `agy` | No, unless the question would reveal private material | "Find the original source of this claim and give the address of each page" |
 | Handoff and conversation summaries | Small Claude model | No | "Summarize using only the files listed in the note" |
 | Measuring | Python | No | `python starter/check_numbers.py ...` |
 | Everyday drafting and checks Python cannot do | Mid-size Claude model | No | "Check each finding against its source, quote the passage" |
@@ -57,6 +59,7 @@ May I go ahead?
 | Every stage has a member | Read the stage sheet | No empty cell |
 | Large model only on lasting output | Read the stage sheet | Every large model row is marked lasting and approved |
 | No private input to an outside agent | Compare inputs with the private list | No match |
+| Web searches ran through Gemini first | Look at the job list | Every search has a Gemini job, or a note that Gemini found nothing |
 | No silent job blocks the line | Look at start times | No job without output for more than 3 minutes without a parallel replacement |
 
 ## What we do now and why
@@ -86,7 +89,7 @@ The large model is not used at all: nothing here is lasting output.
 
 ## Evidence from the author's work
 
-In the author's setup, reading, scanning and first-pass analysis go to Gemini via `agy -p`, ChatGPT via `codex exec`, or the smallest Claude model, and the main session only does the final check against the source. A sub-agent that is silent for 3 minutes is replaced by another agent in parallel. The largest model is used only for lasting output, and only after approval. Paid, credit-based tools are not spent on work a cheaper member can do; for example, the author gets transcripts from Gemini and NotebookLM instead ([Guide 08](08-reading-and-research-pipeline.md)).
+In the author's setup, web searches go to Gemini first, and reading, scanning and first-pass analysis go to Gemini via `agy -p`, ChatGPT via `codex exec`, or the smallest Claude model, and the main session only does the final check against the source. A sub-agent that is silent for 3 minutes is replaced by another agent in parallel. The largest model is used only for lasting output, and only after approval. Paid, credit-based tools are not spent on work a cheaper member can do; for example, the author gets transcripts from Gemini and NotebookLM instead ([Guide 08](08-reading-and-research-pipeline.md)).
 
 ## Prompts you can copy
 

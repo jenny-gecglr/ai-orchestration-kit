@@ -74,6 +74,13 @@ Each entry is a rule the setup now follows. It is written in the same order ever
 **Why:** waiting on a silent job blocks every stage after it.
 **Guide:** [04. Choosing the model per stage](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md)
 
+## Searching the web goes to a cheap member first
+
+**Situation:** a job needs sources, facts, dates, objects or photos from the web.
+**What to do:** send every web search, deep searches included, to Gemini through `agy` first. The manager opens the addresses it returns, checks them briefly and writes up the result. It uses its own web search only when Gemini finds nothing. Never give the large model the job of hunting for sources or photos. Search wording never contains private material.
+**Why:** the author finds Google's search better for this, the search itself runs outside the main session so only the short result comes back, and deep hunts on the large model used up its limit on work a cheaper member can do.
+**Guide:** [04. Choosing the model per stage](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md), [08. Reading and research pipeline](../guides/08-reading-and-research-pipeline.md)
+
 ## Instructions and checker change together
 
 **Situation:** a rule changes.

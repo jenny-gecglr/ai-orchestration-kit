@@ -45,6 +45,7 @@ flowchart TD
 
 | Step | Member | Output |
 |---|---|---|
+| Find sources on the web, including deep searches | Gemini via `agy` | `search-<topic>-gemini.md` with the address of every page used |
 | Sort sources, mark private ones | Manager | `sources.md` with one line per source |
 | Read short files | Gemini via `agy`, ChatGPT via `codex exec` | `findings-<piece>-<agent>.md` |
 | Long sources: transcripts, summaries, questions | NotebookLM via MCP | Verbatim transcript files, labelled summaries |
@@ -58,7 +59,7 @@ flowchart TD
 
 ## How it works
 
-1. **List the sources** in `sources.md`, one per line, each with a short id (S1, S2, ...). Mark private ones; they go only to Claude.
+1. **List the sources** in `sources.md`, one per line, each with a short id (S1, S2, ...). Mark private ones; they go only to Claude. If sources still have to be found, Gemini searches the web for them first (a search brief names the question and asks for the address of every page it used). The manager opens the addresses and checks them briefly, and uses its own web search only when Gemini finds nothing. Search wording never contains private material.
 2. **Brief the readers.** The output format asks for one finding per line with its source id and location, for example `- Remote teams kept fewer meetings [source: S3, section 2]`. The brief says: if it is not in the sources, write "not in the sources".
 3. **Use NotebookLM for long sources.** Through its MCP connection, the tools the author has used are `notebook_list` (find the notebook), `notebook_get` (see its sources) and `notebook_query` (ask a question about them). A verbatim transcript is saved straight to a file and never retyped by a model; the [youtube-to-second-brain](https://github.com/jenny-gecglr/youtube-to-second-brain) repository uses `nlm source content` for that. Summaries from NotebookLM are labelled as NotebookLM's summaries.
 4. **Run the reading jobs** at most two at a time per agent ([Guide 06](06-parallel-work-and-its-limits.md)).
