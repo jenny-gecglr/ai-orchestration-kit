@@ -40,7 +40,7 @@ Running agents in parallel saves waiting time, but only up to a point. Past that
    ```
 
    When one finishes, start the next piece. Never more than two on the same agent.
-4. **Use a different agent for a third lane.** If you need more speed, the third job goes to another member (for example ChatGPT through `codex exec`), not to a third Gemini job.
+4. **Keep the other pieces in a queue.** A third reading job waits until one of the two is finished. It is not started as a third Gemini job, and it is not sent to ChatGPT.
 5. **Watch for silence.** For ordinary jobs, if a job has written nothing after 3 minutes, start the same brief on another agent. Keep whichever result arrives first and passes the checks.
 6. **Check every output.** Python confirms that every piece has an output file, that none is empty, and that the expected shape is there (for example, a table with at least N rows).
 7. **Run only the missing pieces again.** Do not rerun the whole batch because one piece came back empty.
@@ -112,9 +112,9 @@ print("PASS" if len(files) == expected and not empty else "FAIL", *empty)
 *Illustrative example, not a record of a real run.*
 
 1. Python groups the 40 documents into 8 folders of 5.
-2. Gemini reads folders 1 and 2, started 25 seconds apart. ChatGPT through Codex reads folder 3 at the same time, as a separate lane.
+2. Gemini reads folders 1 and 2, started 25 seconds apart. Folders 3 to 8 wait in the queue.
 3. As each job finishes, the next folder starts, never more than two on Gemini.
-4. Folder 6 is silent after 3 minutes, so the same brief goes to ChatGPT; its answer arrives first and is kept.
+4. Folder 6 is silent after 3 minutes, so the same brief goes to the small Claude model; its answer arrives first and is kept.
 5. Python confirms 8 output files, none empty, each with at least one finding per document.
 6. The small Claude model merges the 8 files; the manager checks a sample of findings against the documents.
 
@@ -125,7 +125,7 @@ The author learned these limits on long reading jobs with Gemini through `agy`: 
 ## Prompts you can copy
 
 - "Cut this input into pieces and run them on Gemini, at most two at a time, 25 seconds apart, each with its own output file."
-- "If any job is silent for 3 minutes, start the same brief on Codex and keep the first answer that passes."
+- "If any job is silent for 3 minutes, start the same brief on the smallest Claude model and keep the first answer that passes."
 - "Check that every piece has a non-empty output and rerun only the missing ones."
 - "Before you paste anything from the clipboard, read it back and compare it with what you expect."
 

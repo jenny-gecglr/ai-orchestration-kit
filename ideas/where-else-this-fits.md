@@ -6,7 +6,7 @@
 
 ## The pattern, in three lines
 
-1. **Wide reading by cheap agents.** Gemini, ChatGPT through the Codex CLI, NotebookLM or the smallest Claude model read and draft, at most two jobs at a time per agent, each from a brief with a rule file.
+1. **Wide reading by cheap agents.** Gemini reads and drafts, NotebookLM handles long sources, at most two jobs at a time per agent, each from a brief with a rule file. The smallest Claude model takes over when Gemini is silent or the material is private.
 2. **Measuring by Python.** Everything that can be counted, compared or looked up is checked by code, with PASS or FAIL lines, at most two rounds.
 3. **Decisions and approvals by the human.** You choose, approve, and own every step that cannot be undone.
 

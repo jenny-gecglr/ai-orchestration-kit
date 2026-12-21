@@ -15,7 +15,7 @@ Six rules, used together:
 5. **Two rounds at most.** A piece of work gets at most two verification rounds. After that, the open issue goes to you as a short report.
 6. **Never trust one tool's claim alone.** When something matters, measure it a second way.
 
-Gemini and ChatGPT do not appear anywhere in this list as checkers. They read, watch, draft and draw. They never check, score or approve.
+Gemini and ChatGPT do not appear anywhere in this list as checkers. Gemini reads, watches, searches and drafts. ChatGPT draws, designs and gives ideas. Neither of them ever checks, scores or approves.
 
 ## The checking order
 
@@ -100,7 +100,7 @@ The left column is Python's job. The right column goes to a mid-size Claude mode
 |---|---|---|---|
 | Duplicate rows removed | Small Claude model writes the cleanup script | Python counts rows before and after, and duplicates left | Counts printed, duplicates left = 0 |
 | Email column format | Same script | Python pattern check on every row | Rows that do not match = 0 |
-| Company names merged ("Acme Ltd" and "Acme Limited") | ChatGPT proposes merges | Mid-size Claude model checks each proposed merge against the raw rows | Each merge listed with both raw rows |
+| Company names merged ("Acme Ltd" and "Acme Limited") | Gemini proposes merges | Mid-size Claude model checks each proposed merge against the raw rows | Each merge listed with both raw rows |
 | Which merges to accept | | You | Your yes per group |
 
 Nothing in this table is checked by the member that produced it.

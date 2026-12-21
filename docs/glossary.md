@@ -20,7 +20,7 @@ Plain explanations of the terms used in this playbook, in alphabetical order.
 
 **CLI.** Command line interface: a program you run by typing a command in a terminal instead of clicking in a window.
 
-**Codex CLI.** OpenAI's command line tool for ChatGPT models, called with `codex exec`.
+**Codex CLI.** OpenAI's command line tool for ChatGPT models, called with `codex exec`. In this playbook it is used for design work, idea lists, ideas or a second opinion on a written script (a text, not code) and a second research pass, not for reading files, code or checking.
 
 **Context window.** The amount of text a model can keep in view at once in one conversation. When it fills up, the model becomes slower and starts to lose track of earlier details.
 

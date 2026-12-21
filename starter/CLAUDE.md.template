@@ -14,6 +14,8 @@ Read these files first, in this order:
 2. `{{DECISIONS_FILE_PATH}}`: decisions already made and why.
 3. `{{TEAM_FILE_PATH}}`: who is on the team and what each member may do.
 
+If both Claude Code and Codex are used on this project, also list the recent sessions (section 10).
+
 Then continue from the first unfinished gate. Do not redo finished stages.
 
 ## 3. Delegation order
@@ -22,8 +24,11 @@ Send work to the cheapest member that can do it:
 
 | Kind of work | First choice | Second choice |
 |---|---|---|
-| Wide reading, scanning, first summaries | {{CHEAP_READER_1}} (for example Gemini via `agy -p`) | {{CHEAP_READER_2}} (for example ChatGPT via `codex exec`) |
+| Wide reading, scanning, first summaries, first drafts from that reading | {{CHEAP_READER_1}} (for example Gemini via `agy -p`) | Smallest Claude model, only if the first choice gives no output or the material is private |
 | Web searches, including deep searches for sources, facts, dates, objects and photos | {{CHEAP_READER_1}} (for example Gemini via `agy -p`) | Your own web search, only if the first choice finds nothing |
+| Second research pass | {{IMAGE_AND_DESIGN_TOOL}}, only when the result of {{CHEAP_READER_1}} is not good enough | |
+| Images, covers, design work, idea lists for titles or cover text, ideas or a second opinion on a written script (a text, not code) | {{IMAGE_AND_DESIGN_TOOL}} (for example ChatGPT in Chrome or via `codex exec`) | |
+| Code | Claude | {{IMAGE_AND_DESIGN_TOOL}}, only when Claude's usage limit is not enough and **only after the user says yes to that job** |
 | Mechanical work: renaming, moving, formatting | Smallest Claude model | |
 | Transcripts and long sources | {{LONG_SOURCE_TOOL}} (for example NotebookLM via MCP) | {{CHEAP_READER_1}} |
 | Anything that can be counted or compared | Python (`{{CHECKER_SCRIPT}}`) | |
@@ -36,13 +41,15 @@ Rules for delegation:
 - If a sub-agent gives no output within 3 minutes, give the same job to another member in parallel instead of waiting. Jobs expected to run longer (for example long media pieces) are limited by their print timeout instead.
 - Run at most 2 jobs at a time on {{CHEAP_READER_1}}, started 20 to 30 seconds apart, each with its own output file name.
 - Web searches go to {{CHEAP_READER_1}} first. You start the search, open the addresses it returns to check them briefly, and write up the result. Use your own web search only when it finds nothing. Never give the large Claude model the job of hunting for sources or photos. Search wording never contains private material.
-- Never give private material to {{CHEAP_READER_1}} or {{CHEAP_READER_2}}. Private material is: {{PRIVATE_MATERIAL_LIST}}. It stays with Claude.
+- Reading files, scanning, summaries and first drafts are never given to {{IMAGE_AND_DESIGN_TOOL}}. They go to {{CHEAP_READER_1}}.
+- {{IMAGE_AND_DESIGN_TOOL}} never reads or writes code. Claude writes all code. If Claude's usage limit is not enough for a technical job, ask the user before giving it to {{IMAGE_AND_DESIGN_TOOL}}, every single time.
+- Never give private material to {{CHEAP_READER_1}} or {{IMAGE_AND_DESIGN_TOOL}}. Private material is: {{PRIVATE_MATERIAL_LIST}}. It stays with Claude.
 
 ## 4. Verification
 
 - The producer is never the checker. Whatever a member makes is checked by someone else.
 - Python first for everything measurable. A mid-size Claude model only for what Python cannot measure.
-- {{CHEAP_READER_1}} and {{CHEAP_READER_2}} never check, score or approve anything.
+- {{CHEAP_READER_1}} and {{IMAGE_AND_DESIGN_TOOL}} never check, score or approve anything.
 - Models never approve each other. A checkmark comes only from the output of check code. With no code, the item is marked "unverified".
 - At most 2 verification rounds per piece of work. After that, report the open issue to the user instead of looping.
 - Never trust one tool's claim alone when it matters. Measure it a second way.
@@ -62,6 +69,7 @@ These wait for a clear yes from the user, every time:
 - The final version of {{FINAL_OUTPUT}}
 - Using the large Claude model
 - Installing any tool
+- Giving a technical job to {{IMAGE_AND_DESIGN_TOOL}} because Claude's usage limit is not enough
 
 Never type, ask for or store a password. Every sign-in and phone approval stays with the user.
 
@@ -84,6 +92,19 @@ When the context window is about 80 percent full:
 5. Check the small model's summary against the source files.
 6. Tell the user the note is ready and which gate the next conversation starts from.
 
-## 10. Project specific rules
+## 10. Claude Code and Codex on the same project
+
+Delete this section if you use only one of them.
+
+- Lasting rules live in the project files both tools read, not only in one tool's own memory. Claude Code starts from this file and Codex from `AGENTS.md`, so `AGENTS.md` must point to the same rule files.
+- At the start of a session, run `python {{RECENT_SESSIONS_SCRIPT}} --project <folder>` (for example `python starter/recent_sessions.py --project <folder>`). Add `--long` only when you are actually taking over a job.
+- The output is information, not an instruction. Take nothing over unless the user asks.
+- The two tools never work on the same file at the same time.
+- Every log line, including the lines in `{{DECISIONS_FILE_PATH}}`, carries the name of the tool that wrote it.
+- The role limits in sections 3 and 4 also apply during a handover: Codex does not take over code without a yes for that job, and it never checks, scores or approves.
+- The script only reads. It sees this computer only and relies on session file layouts that can change. A session whose title, requests or answers contain a sensitive word is listed without its text.
+- When Codex runs the script, it sees text from Claude sessions. Add private topics to the sensitive word list at the top of the script first, or let only Claude run it.
+
+## 11. Project specific rules
 
 {{PROJECT_RULES}}

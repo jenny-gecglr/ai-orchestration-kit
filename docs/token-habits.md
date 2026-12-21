@@ -40,7 +40,7 @@ Tokens are the units AI services count and charge for. Every word a model reads 
 | Use the smallest model for mechanical work | Renaming, merging and formatting need no judgement | [04](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
 | Use the mid-size model for everyday work and checks | Good judgement at a moderate price | [04](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
 | Use the large model only for lasting output, after a yes | It touches only work you will keep and reuse | [04](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
-| Let the smallest model draft summaries | Summaries are reading work, not lasting output | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
+| Let the smallest model draft handoff summaries | A handoff summary is mechanical work, not lasting output | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
 
 ## Conversation length
 

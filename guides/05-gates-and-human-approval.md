@@ -8,13 +8,14 @@
 
 A **stage** is one part of a job with one output. A **gate** is the checkpoint at the end of a stage: a yes or no question that must be answered yes before the next stage starts. Gates make a long job safe to hand around, because every member starts from something that has already been checked.
 
-Some gates can only be passed by you. These are the steps that cannot be undone or that cost real money:
+Some gates can only be passed by you. These are the steps that cannot be undone, that cost real money, or that you have kept for yourself:
 
 - spending money or credits,
 - publishing or sending anything,
 - permanent deletion,
 - the final version of the output,
-- using the largest model.
+- using the largest model,
+- handing a technical job to Codex when Claude's usage limit is not enough.
 
 An agent can prepare everything up to such a gate. The step itself waits for your clear yes.
 
@@ -34,7 +35,7 @@ A good gate names who answers it: Python when it can be measured, a mid-size Cla
 1. **Write the stages.** One output each. If a stage has two outputs, it is two stages.
 2. **Write one gate per stage** as a yes or no question.
 3. **Name the verifier** for each gate: Python, mid-size model or you.
-4. **Mark the user gates.** Any stage that spends, publishes, deletes, finalizes or uses the large model is marked "waiting for user" from the start.
+4. **Mark the user gates.** Any stage that spends, publishes, deletes, finalizes, uses the large model or hands a technical job to Codex is marked "waiting for user" from the start.
 5. **Run stage by stage.** The manager does not start stage N+1 before gate N has passed. If you ask to skip ahead, the manager tells you which gate is still open.
 6. **Count rounds.** Each gate allows at most two verification rounds. After round 2, the manager writes a short report and you decide.
 7. **Record decisions.** Every decision the manager makes on your behalf, such as choosing between two equal options, goes into the decisions file as one line with its reason ([Guide 07](07-memory-and-handing-over-to-a-new-conversation.md)).
@@ -78,7 +79,7 @@ flowchart LR
 |---|---|---|
 | Every stage has one gate | Read the stage sheet | One yes or no question per row |
 | Every gate has a verifier | Read the stage sheet | No empty "verified by" cell |
-| User gates marked | Read the stage sheet | Spending, publishing, deleting, final output and large model rows say "waiting for user" |
+| User gates marked | Read the stage sheet | Spending, publishing, deleting, final output, large model and Codex technical job rows say "waiting for user" |
 | No stage started early | Compare start times with gate results | Every stage started after its previous gate passed |
 | Rounds within limit | Read the round column | No value above 2 |
 
@@ -112,7 +113,7 @@ The author runs every long job as stages with gates, and Python checks every mea
 ## Prompts you can copy
 
 - "Cut this job into stages with one output each, and give every stage a yes or no gate and a verifier."
-- "Mark every stage that spends, publishes, deletes, finalizes or uses the large model as waiting for me."
+- "Mark every stage that spends, publishes, deletes, finalizes, uses the large model or hands a technical job to Codex as waiting for me."
 - "Before we make all of them, make one trial item and show it to me."
 - "Which gate is still open? Do not start the next stage until it passes."
 - "Write the user gate question for publishing: what happens, can it be undone, what passed, what is unverified."

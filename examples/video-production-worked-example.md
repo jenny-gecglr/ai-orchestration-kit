@@ -1,6 +1,6 @@
 # Worked example: the author's production process
 
-This is the author's own process, shown as one example of the method. This is the author's own process for one long media production job. You do not need any interest in video to use the playbook; read this page to see every guide working together on one long, real job.
+This is the author's own process for one long media production job, shown as one example of the method. You do not need any interest in video to use the playbook; read this page to see every guide working together on one long, real job.
 
 [Back to the README](../README.md)
 

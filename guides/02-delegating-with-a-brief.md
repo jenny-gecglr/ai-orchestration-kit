@@ -39,7 +39,7 @@ The copy-ready version is [starter/agent-brief.md](../starter/agent-brief.md).
 5. **Send it.** For a command line agent, the brief is the prompt:
 
    ```bash
-   codex exec --skip-git-repo-check -m gpt-6.3-astra "$(cat brief-draft.txt)"
+   codex exec --skip-git-repo-check -m gpt-6.3-astra "$(cat brief-title-ideas.txt)"
    ```
 
    ```bash
@@ -86,8 +86,8 @@ print("PASS" if not missing else "FAIL")
 
 ```text
 BRIEF: policy-review
-Agent: ChatGPT via codex exec
-Output file: policy-review-codex.md
+Agent: Gemini via agy
+Output file: policy-review-gemini.md
 
 1. GOAL  List every place in policy.md that conflicts with rules.md.
 2. RULE SOURCE  rules.md

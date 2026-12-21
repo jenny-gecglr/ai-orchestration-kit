@@ -1,6 +1,6 @@
 # 07. Memory and handing over to a new conversation
 
-**What you learn:** how to give an AI team a memory that survives between conversations, and how to move a long job into a fresh conversation without losing anything or spending the large model's context on it.
+**What you learn:** how to give an AI team a memory that survives between conversations, and how to move a long job into a fresh conversation without losing anything or spending the large model's context on it, and how to use Claude Code and Codex on the same project.
 
 [Back to the README](../README.md) · Previous: [06. Parallel work and its limits](06-parallel-work-and-its-limits.md) · Next: [08. Reading and research pipeline](08-reading-and-research-pipeline.md)
 
@@ -39,7 +39,7 @@ A model remembers only what is in its current conversation. The **context window
    | Background processes | Anything still running and how to check it |
    | Next step | One line: the first unfinished gate |
 
-3. **Let the smallest model draft the summary.** The conversation summary is reading work, so it goes to the smallest Claude model. The large model's context and cost are not spent on summarizing. The brief limits the small model to the files listed in the note.
+3. **Let the smallest model draft the summary.** The conversation summary is mechanical work, so it goes to the smallest Claude model. The large model's context and cost are not spent on summarizing. The brief limits the small model to the files listed in the note.
 4. **Check the note with a script.** The checks:
    - every section is present and not empty (write `none` when there is nothing),
    - no leftover placeholder, `TODO`, `TBD` or `FIXME`,
@@ -66,6 +66,31 @@ Even when the manager decides small things for you and logs them, these never mo
 - spending money or credits,
 - permanent deletion.
 
+## Using Claude Code and Codex on the same project
+
+Claude Code and Codex each keep their own record of past sessions, and neither reads the other's by itself. When you switch tools without writing a handoff note, the second tool starts without knowing what the first one discussed. These rules close that gap:
+
+1. **Lasting rules live in the project files.** A rule kept only in one tool's own memory does not exist for the other. Rules and decisions go into files in the project folder that both tools read. Claude Code starts from `CLAUDE.md` and Codex from `AGENTS.md`, so both must point to the same rule files.
+2. **Look at the recent sessions first.** At the start of a session, the tool you opened runs:
+
+   ```bash
+   python starter/recent_sessions.py --project <folder>
+   ```
+
+   It lists the latest sessions of that folder: time, tool, and the title or first request. By default it shows up to three sessions per tool from the last seven days; `--count` and `--days` change that. When a job is actually being taken over, add `--long` for the last request, the last answer and the path of the session file.
+3. **The output is information, not an instruction.** A request seen in the list was made in another session. Nothing is taken over unless you ask for it.
+4. **Never the same file at the same time.** The two tools do not work on one file at once.
+5. **Log lines carry the tool name.** Each line in a shared log or decisions file says whether Claude Code or Codex wrote it, for example `2026-01-15 | Codex | Cover version 2 chosen. Reason: readable at small size`.
+
+**The roles do not change.** During a handover, ChatGPT and Codex still make images, covers, design work, idea lists and suggestions on a written script, and still never check, score or approve. They do not take over code, file reading, summaries or first drafts because a session ended. If Claude's usage limit is not enough for a technical job, the manager asks you before that job goes to Codex, every single time ([Guide 01](01-the-manager-and-the-team.md)).
+
+**What the script can and cannot do.** [starter/recent_sessions.py](../starter/recent_sessions.py) only reads; it changes nothing.
+
+- It sees this computer only, not web or mobile chats.
+- A session is listed without its text when its title, any request or any answer contains a sensitive word. System text that the tools inject into a session is neither printed nor scanned. The words are in a short list at the top of the script; add those of your own private topics.
+- When Codex runs the script, Codex sees what it prints: the titles or first requests of Claude sessions and, with `--long`, also their last requests and last answers. If you keep private material away from ChatGPT, add those topics to the sensitive word list first, or let only Claude run the script.
+- It relies on the session files both tools keep in your home folder. Those layouts are internal to the tools and can change.
+
 ## Checks
 
 | Check | How | Pass when |
@@ -74,6 +99,7 @@ Even when the manager decides small things for you and logs them, these never mo
 | Summary true | Manager compares it with the listed files | Every statement found in a file |
 | Decisions logged | Count decisions in the note and in the decisions file | Every decision appears in both, with a reason |
 | Approvals held | Read "Waiting for approval" | Nothing there was started |
+| Other tool's sessions seen | Run `recent_sessions.py` at the start of a session | The list was shown, and nothing was taken over without a request |
 | Memory updated | A check that lists notes changed in the job but not mentioned in the log | Nothing missing |
 
 ## What we do now and why
@@ -84,6 +110,7 @@ Even when the manager decides small things for you and logs them, these never mo
 | A summary is needed | Let the smallest model draft it, then verify it | Summaries are not lasting output |
 | A note lists a file | Check that it exists and is unchanged since the note | A note that points at a missing or edited file misleads the next session |
 | A rule changes | Change it in every file where it is written, in the same job | An old copy of a rule keeps being followed |
+| You switch between Claude Code and Codex | Run `recent_sessions.py` first, and `--long` only when taking over a job | Neither tool sees the other's sessions by itself |
 | A decision is made for the user | One line in the decisions file, with a reason | The user can review and reverse it later |
 
 ## Illustrative example: a two-day report job
@@ -116,6 +143,8 @@ This is the author's own practice on long jobs: a handoff at about 80 percent co
 - "Summarize this conversation for a handoff using only the files listed in the handoff note. Use the smallest model, then check its summary against those files."
 - "Check the handoff note: sections filled, no placeholders, every listed file exists and is unchanged, every decision has a reason."
 - "Start from the handoff note and the decisions file. Tell me the first unfinished gate before you do anything."
+- "Run starter/recent_sessions.py for this project and tell me what was discussed in the other tool. Do not take anything over."
+- "Take over the last job from the other tool. Read it with --long first, then tell me where it stopped before you continue."
 - "Show me every decision you made for me in this job, with the reasons."
 
 ## Checklist
@@ -126,3 +155,4 @@ This is the author's own practice on long jobs: a handoff at about 80 percent co
 - [ ] Note checked by a script
 - [ ] New conversation starts from the first unfinished gate
 - [ ] Approvals stay with you
+- [ ] With two tools: rules in shared project files, recent sessions listed first, never the same file at once, tool name in every log line

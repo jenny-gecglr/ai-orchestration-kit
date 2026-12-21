@@ -20,7 +20,7 @@ A finding without a reference is not used. A finding with a reference is checked
 flowchart TD
     S["Sources"] --> P{"Private?"}
     P -- "yes" --> C["Claude reads them"]
-    P -- "no" --> R["Cheap readers:<br/>Gemini, Codex, NotebookLM"]
+    P -- "no" --> R["Cheap readers:<br/>Gemini, NotebookLM"]
     R --> F["Findings, each with a reference"]
     C --> F
     F --> Y{"Python: every finding<br/>has a reference?"}
@@ -46,8 +46,9 @@ flowchart TD
 | Step | Member | Output |
 |---|---|---|
 | Find sources on the web, including deep searches | Gemini via `agy` | `search-<topic>-gemini.md` with the address of every page used |
+| Second research pass, only when the Gemini result is not good enough | ChatGPT via `codex exec` | `search-<topic>-codex.md`, same format |
 | Sort sources, mark private ones | Manager | `sources.md` with one line per source |
-| Read short files | Gemini via `agy`, ChatGPT via `codex exec` | `findings-<piece>-<agent>.md` |
+| Read short files | Gemini via `agy`; the small Claude model if Gemini is silent | `findings-<piece>-<agent>.md` |
 | Long sources: transcripts, summaries, questions | NotebookLM via MCP | Verbatim transcript files, labelled summaries |
 | Merge findings | Small Claude model | `findings.md` |
 | Reference check | Python | PASS or FAIL |
@@ -59,7 +60,7 @@ flowchart TD
 
 ## How it works
 
-1. **List the sources** in `sources.md`, one per line, each with a short id (S1, S2, ...). Mark private ones; they go only to Claude. If sources still have to be found, Gemini searches the web for them first (a search brief names the question and asks for the address of every page it used). The manager opens the addresses and checks them briefly, and uses its own web search only when Gemini finds nothing. Search wording never contains private material.
+1. **List the sources** in `sources.md`, one per line, each with a short id (S1, S2, ...). Mark private ones; they go only to Claude. If sources still have to be found, Gemini searches the web for them first (a search brief names the question and asks for the address of every page it used). The manager opens the addresses and checks them briefly, and uses its own web search only when Gemini finds nothing. When Gemini returns a result that is not good enough, ChatGPT through Codex can do a second research pass from the same brief. Search wording never contains private material.
 2. **Brief the readers.** The output format asks for one finding per line with its source id and location, for example `- Remote teams kept fewer meetings [source: S3, section 2]`. The brief says: if it is not in the sources, write "not in the sources".
 3. **Use NotebookLM for long sources.** Through its MCP connection, the tools the author has used are `notebook_list` (find the notebook), `notebook_get` (see its sources) and `notebook_query` (ask a question about them). A verbatim transcript is saved straight to a file and never retyped by a model; the [youtube-to-second-brain](https://github.com/jenny-gecglr/youtube-to-second-brain) repository uses `nlm source content` for that. Summaries from NotebookLM are labelled as NotebookLM's summaries.
 4. **Run the reading jobs** at most two at a time per agent ([Guide 06](06-parallel-work-and-its-limits.md)).
@@ -117,7 +118,7 @@ flowchart TD
 | Step | What happens |
 |---|---|
 | Sources | 12 public reports listed as S1 to S12; 1 internal memo marked private (S13) |
-| Reading | Gemini reads S1 to S6, Codex reads S7 to S12, two jobs at a time; Claude reads S13 |
+| Reading | Gemini reads S1 to S6 in one job and S7 to S12 in a second, started 25 seconds apart; Claude reads S13 |
 | Long report | S4 has 200 pages, so it goes into a NotebookLM notebook and is asked five set questions |
 | Merge | Small model merges into `findings.md`, 64 lines |
 | Reference check | Python: 3 lines without a source, sent back to the reader, round 2 passes |

@@ -11,7 +11,7 @@
 | Claude Code, signed in | The manager | `claude --version` |
 | Python 3 | The checks | `python --version` |
 | Git, or a downloaded copy of this repository | The starter files | `git --version` |
-| Any other AI tools you already pay for or use | Readers for wide reading | Claude will ask you |
+| Any other AI tools you already pay for or use | Extra members, for example Gemini for reading, ChatGPT for images and design | Claude will ask you |
 
 You do not need Gemini, ChatGPT or NotebookLM to start. With Claude Code and Python alone, the smallest Claude model takes the reading role. Add the others later.
 
@@ -71,6 +71,10 @@ BOOTSTRAP: build my own AI team setup from the playbook.
    - briefs/agent-brief.md from starter/agent-brief.md;
    - stage-gates.md from starter/stage-gates.md;
    - handoff-note.md from starter/handoff-note.md, left unfilled;
+   - checks/recent_sessions.py copied from starter/, only if I use both
+     Claude Code and Codex on this project;
+   - AGENTS.md, only if I use both tools: Codex starts from this file, so
+     it must point to the same rule files as CLAUDE.md;
    - decisions.md, empty except for a header line;
    - checks/check_numbers.py copied from starter/, and
      checks/rules.json with rules that fit my first job.
@@ -112,7 +116,9 @@ If any of these steps is skipped, say so. The setup gets better every time you c
 
 | When you notice | Add | Guide |
 |---|---|---|
-| Reading jobs are slow or expensive | Gemini through `agy` or ChatGPT through the Codex CLI as readers | [04](04-choosing-the-model-per-stage-and-controlling-cost.md), [06](06-parallel-work-and-its-limits.md) |
+| Reading jobs are slow or expensive | Gemini through `agy` as the reader; the smallest Claude model stays as the fallback | [04](04-choosing-the-model-per-stage-and-controlling-cost.md), [06](06-parallel-work-and-its-limits.md) |
+| You need images, covers, design work, title ideas or a second opinion on a written script | ChatGPT, in Chrome or through the Codex CLI | [01](01-the-manager-and-the-team.md) |
+| You use Claude Code and Codex on the same project | `recent_sessions.py` and the rules for sharing a project | [07](07-memory-and-handing-over-to-a-new-conversation.md) |
 | You work with long documents or recordings | NotebookLM through MCP | [08](08-reading-and-research-pipeline.md) |
 | The same rule is checked by eye again and again | A new rule in `checks/rules.json`, or a new small check script | [03](03-verification.md) |
 | Conversations get long | The handoff routine and a note checker | [07](07-memory-and-handing-over-to-a-new-conversation.md) |

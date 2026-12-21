@@ -26,6 +26,7 @@ Mark these rows `waiting for user` and do not start them without a clear yes:
 - [ ] Permanent deletion
 - [ ] The final version of the output
 - [ ] Using the large Claude model
+- [ ] Handing a technical job to Codex when Claude's usage limit is not enough
 
 ## Reports after round 2
 

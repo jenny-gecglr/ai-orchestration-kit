@@ -4,7 +4,7 @@ Copy this block for every job you hand to a sub-agent. Fill in every field; writ
 
 ```text
 BRIEF: {{short job name}}
-Agent: {{which member, for example Gemini via agy, ChatGPT via codex exec, small Claude model}}
+Agent: {{which member, for example Gemini via agy, small Claude model, ChatGPT via codex exec for design or ideas}}
 Started: {{date and time}}        Output file: {{unique file name for this job}}
 
 1. GOAL

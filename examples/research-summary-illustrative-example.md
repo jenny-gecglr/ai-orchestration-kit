@@ -14,7 +14,7 @@ You have five study files about remote work and team communication. You want a o
 |---|---|---|---|---|---|
 | 1 | Plan | Manager | `stage-gates.md`, two briefs | Every brief complete, inputs exist | Python |
 | 2 | Read files 1 to 3 | Gemini via `agy` | `findings-a-gemini.md` | Every finding has a `[source: ...]` marker | Python |
-| 3 | Read files 4 and 5, draft | ChatGPT via `codex exec` | `findings-b-codex.md`, `draft.md` | Same marker rule; draft limits pass | Python |
+| 3 | Read files 4 and 5, draft | Gemini via `agy`, second job | `findings-b-gemini.md`, `draft.md` | Same marker rule; draft limits pass | Python |
 | 4 | Merge findings | Small Claude model | `findings.md` | No finding lost in the merge | Python (line counts) |
 | 5 | Meaning check | Mid-size Claude model | `check-report.md` | A quote from the source for each finding | Manager |
 | 6 | Final summary | Manager | `summary.md` | You say yes | You |
@@ -27,14 +27,16 @@ You have five study files about remote work and team communication. You want a o
 - Teams that kept written notes of decisions repeated fewer decisions [source: file2, section 3]
 ```
 
-**2 and 3. Read in parallel.** Two jobs, started 25 seconds apart, each with its own output file:
+**2 and 3. Read in parallel.** Two Gemini jobs, started 25 seconds apart, each with its own output file:
 
 ```bash
 agy -p "$(cat brief-a.txt)" --add-dir ./sources-a --print-timeout 600s > findings-a-gemini.md &
 sleep 25
-codex exec --skip-git-repo-check -m gpt-6.3-astra "$(cat brief-b.txt)" > findings-b-codex.md &
+agy -p "$(cat brief-b.txt)" --add-dir ./sources-b --print-timeout 600s > findings-b-gemini.md &
 wait
 ```
+
+Brief B also asks for the first draft. The manager saves that part of the answer as `draft.md`.
 
 **Measure the draft, round 1.** The draft is checked by Python, not by a model. Real output:
 
@@ -78,7 +80,7 @@ Both are left out of the summary. Approve the summary?
 | Output | Who wrote it | Who checked it | What proved it |
 |---|---|---|---|
 | Findings A | Gemini | Python, then the mid-size model | Marker count, then quotes |
-| Findings B and draft | ChatGPT via Codex | Python, then the mid-size model | PASS lines, then quotes |
+| Findings B and draft | Gemini | Python, then the mid-size model | PASS lines, then quotes |
 | Merged findings | Small Claude model | Python | Line counts match |
 | Summary | Manager | You | Your yes |
 

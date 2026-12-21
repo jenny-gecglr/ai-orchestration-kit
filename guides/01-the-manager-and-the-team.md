@@ -15,11 +15,11 @@ Every member gets two things in writing: **what it does** and **what it never do
 | Role | Who plays it in the author's setup | What it does | What it never does |
 |---|---|---|---|
 | Manager | Claude Code, the session you talk to | Splits the job into stages, writes briefs, tracks gates, compares results with the source, presents them | Decides for you; deletes, publishes or spends credits without asking |
-| Wide reader | Gemini through `agy`, ChatGPT through the Codex CLI | Reads many files quickly, runs every web search and deep search, makes first summaries and first drafts | Checks, scores or approves anything |
+| Wide reader | Gemini through `agy` | Reads many files quickly, runs every web search and deep search, makes first summaries and first drafts | Checks, scores or approves anything |
 | Long source reader | NotebookLM through MCP | Transcripts, summaries of long documents, answers about a source | Stands in for the source; its summaries are labelled as summaries |
-| Drawer | ChatGPT in Chrome | Draws images from a brief and reference images | Checks, scores or approves anything |
-| Mechanic | The smallest Claude model | Renaming, moving, formatting, sampling, handoff summaries | Lasting or creative output |
-| Everyday worker and checker | A mid-size Claude model | Normal work, and the checks that code cannot do | Approves its own work |
+| Drawer and designer | ChatGPT in Chrome, and ChatGPT through the Codex CLI | Images and covers from a brief and reference images, design work, idea lists for titles or cover text, ideas or a second opinion on a written script (a text, not code), a second research pass when the Gemini result is not good enough | Reads files in bulk, summarizes or writes first drafts; reads or writes code; checks, scores or approves anything |
+| Mechanic | The smallest Claude model | Renaming, moving, formatting, sampling, handoff summaries; takes over a reading job when Gemini is silent or the material is private | Lasting or creative output |
+| Everyday worker and checker | A mid-size Claude model | Normal work, code included, and the checks that code cannot do | Approves its own work |
 | Specialist | The largest Claude model | Lasting output: a kit, a master prompt, final creative writing, repository text | Runs without your yes |
 | Measurer | Python | Counts, lengths, durations, sizes, colours, missing files | Judges meaning, taste or visual similarity |
 | Owner | You | Decisions, approvals, taste, sign-ins | Nothing is decided without you |
@@ -34,7 +34,28 @@ Three reasons, each one a rule of this playbook:
 2. **A checkmark comes from code.** If something can be measured, Python measures it. A model's "looks good" is not a checkmark.
 3. **Models never approve each other.** When one model approves another, a plausible wrong answer can pass every step. If there is no check code for an item, it is marked "unverified" and shown to you.
 
-Gemini and ChatGPT are therefore used for what they are good at, reading, watching, drafting and drawing, and never for checking, scoring or approving. The author's rule for Gemini is short: it watches and reports what it sees.
+Gemini and ChatGPT are therefore used for what they are good at, and never for checking, scoring or approving. Gemini reads, watches, searches and drafts. ChatGPT draws, designs and gives ideas. The author's rule for Gemini is short: it watches and reports what it sees.
+
+## What ChatGPT and Codex are for
+
+In the author's plan, images and Codex draw from the same usage limit. Every reading job sent to Codex would leave less for images, so the limit is saved for the work this member is kept for:
+
+| Work | Example |
+|---|---|
+| Images and covers | A cover drawn from a brief and reference images |
+| Design work | An e-book PDF, a one-page social media posting guide |
+| Idea lists | Ten options for a title or for the text on a cover |
+| Ideas on a written script | Reads the script of a video, a text and not code, and gives ideas or a second opinion |
+| A second research pass | Only when the Gemini result is not good enough |
+
+Reading files, scanning, summaries and first drafts are not on this list. They go to Gemini through `agy`.
+
+Two limits apply:
+
+- **No checking, without exception.** ChatGPT and Codex never check, score or approve. A second opinion on a script is a suggestion for you, not a checkmark.
+- **No code, with one exception.** They do not read or write code. Claude writes all code.
+
+The exception: when Claude's usage limit is not enough, a technical job may go to Codex, and the manager asks you every single time before it does. A yes for one job does not cover the next one.
 
 ## How it works
 
@@ -70,6 +91,7 @@ Gemini and ChatGPT are therefore used for what they are good at, reading, watchi
 | A reader offers a verdict ("this is correct") | Treat it as a claim and send it to Python or the manager | A reader is never the checker |
 | Two models agree | Still measure what can be measured | Agreement between models is not proof |
 | A tool can run more than one model | Check on every run which model actually answered | The model in use is not always the one you expect |
+| Claude's usage limit is not enough for a technical job | Ask the owner before giving it to Codex, every time | Claude writes all code; the exception belongs to the owner |
 | A job touches personal material | Keep it with Claude | Private material does not leave the main session |
 
 ## Illustrative example: a small report team
@@ -78,8 +100,8 @@ Gemini and ChatGPT are therefore used for what they are good at, reading, watchi
 
 | Stage | Member | Output |
 |---|---|---|
-| Read notes 1 to 10 | Gemini | `findings-a.md`, each finding with its note name |
-| Read notes 11 to 20 | ChatGPT through Codex | `findings-b.md`, same format |
+| Read notes 1 to 10 | Gemini, job A | `findings-a.md`, each finding with its note name |
+| Read notes 11 to 20 | Gemini, job B | `findings-b.md`, same format |
 | Merge and sort findings | Small Claude model | `findings.md` |
 | Count findings without a source | Python | PASS or FAIL line |
 | Draft the report | Mid-size Claude model | `draft.md` |
@@ -98,6 +120,7 @@ The author learned the "never trust one tool" part of this while producing media
 - "Read starter/team.md and tell me which roles I have not filled yet."
 - "For each member in my team file, run one tiny test job and report which ones answered."
 - "Rewrite my team table so that every member except Python and me has 'check, score or approve' in its never-does column."
+- "Give ChatGPT a brief for ten title ideas. It only suggests; I choose."
 - "Which of my tools are allowed to see private material? Show me the rows and ask me to confirm."
 
 ## Checklist
@@ -105,5 +128,6 @@ The author learned the "never trust one tool" part of this while producing media
 - [ ] `team.md` filled in with only the tools I have
 - [ ] Every member has a "never does" line
 - [ ] Readers and drawers never check
+- [ ] ChatGPT and Codex never read or write code, unless I said yes to that one job
 - [ ] Private material stays with Claude
 - [ ] Every member answered a test job

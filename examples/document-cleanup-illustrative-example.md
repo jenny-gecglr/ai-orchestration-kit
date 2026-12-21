@@ -14,7 +14,7 @@ A shared folder holds about 120 documents written over several years: guides, ch
 |---|---|---|---|---|---|
 | 1 | Inventory | Python | `inventory.csv`: name, size, date, headings, links | Every file listed once | Python |
 | 2 | Broken links and empty files | Python | `link-report.md` | Every link tested | Python |
-| 3 | Find overlaps | Gemini and ChatGPT read in groups, at most 2 jobs per agent | `overlap-<group>-<agent>.md` | Every overlap names both files and the shared section | Python (format), then mid-size model (meaning) |
+| 3 | Find overlaps | Gemini reads in groups, at most 2 jobs at a time | `overlap-<group>-<agent>.md` | Every overlap names both files and the shared section | Python (format), then mid-size model (meaning) |
 | 4 | Propose a plan | Mid-size Claude model | `plan.md`: keep, merge, archive, each with a reason | Every file has exactly one action and a reason | Python |
 | 5 | Approve the plan | You | Your yes, file by file or group by group | Nothing moves without it | You |
 | 6 | Merge | Mid-size Claude model, your own texts only suggested | Merged documents | No section lost: headings before and after compared | Python |
