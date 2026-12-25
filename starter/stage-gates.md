@@ -5,7 +5,7 @@ One row per stage. A stage is not finished until its gate has passed. Write who 
 Rules for this sheet:
 
 - **Gate** is something that can be answered with yes or no.
-- **Verified by** is Python when the gate is measurable, a mid-size Claude model when it is not, and the user when it is a decision.
+- **Verified by** is Python when the gate is measurable, a mid-size Claude model when it is not (a separate large session for work by the large model), and the user when it is a decision.
 - **Round** counts verification rounds. The limit is 2. After round 2, the open issue goes to the user as a short report.
 - **Status** is one of: `open`, `passed`, `unverified`, `waiting for user`, `reported`.
 

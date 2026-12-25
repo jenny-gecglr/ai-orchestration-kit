@@ -44,6 +44,7 @@ Running agents in parallel saves waiting time, but only up to a point. Past that
 5. **Watch for silence.** For ordinary jobs, if a job has written nothing after 3 minutes, start the same brief on another agent. Keep whichever result arrives first and passes the checks.
 6. **Check every output.** Python confirms that every piece has an output file, that none is empty, and that the expected shape is there (for example, a table with at least N rows).
 7. **Run only the missing pieces again.** Do not rerun the whole batch because one piece came back empty.
+8. **Give unattended jobs a limited retry.** A long job that runs while you are away is started through a small wrapper that runs the same command again after an error, skips the pieces that are already finished, and stops after a fixed number of tries. A promise to report back is not enough: one of the author's overnight jobs stopped on a single error and nobody noticed until midday.
 
 ## Cutting big inputs
 

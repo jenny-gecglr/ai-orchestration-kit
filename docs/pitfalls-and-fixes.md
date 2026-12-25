@@ -90,7 +90,7 @@ Each entry is a rule the setup now follows. It is written in the same order ever
 
 ## Hand over before the context is full
 
-**Situation:** the conversation's context window is about 80 percent full.
+**Situation:** the conversation's context window is about 25 percent full (the level for a 1 million token window), or the job is finished.
 **What to do:** stop new work, write and check the handoff note, let the smallest model draft the summary, verify it, and continue in a new conversation.
 **Why:** a crowded context makes a session slow and forgetful.
 **Guide:** [07. Memory and handing over](../guides/07-memory-and-handing-over-to-a-new-conversation.md)

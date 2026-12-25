@@ -34,6 +34,7 @@ Send work to the cheapest member that can do it:
 | Anything that can be counted or compared | Python (`{{CHECKER_SCRIPT}}`) | |
 | Everyday work and checks Python cannot do | Mid-size Claude model | |
 | Lasting output: {{LASTING_OUTPUT_EXAMPLES}} | Large Claude model, **only after the user says yes** | |
+| Checking lasting output, after Python | A separate large Claude session that did not write it, **only after the user says yes** | |
 
 Rules for delegation:
 
@@ -48,9 +49,11 @@ Rules for delegation:
 ## 4. Verification
 
 - The producer is never the checker. Whatever a member makes is checked by someone else.
-- Python first for everything measurable. A mid-size Claude model only for what Python cannot measure.
+- Python first for everything measurable. A mid-size Claude model only for what Python cannot measure, except in work by the large model.
 - {{CHEAP_READER_1}} and {{IMAGE_AND_DESIGN_TOOL}} never check, score or approve anything.
 - Models never approve each other. A checkmark comes only from the output of check code. With no code, the item is marked "unverified".
+- A smaller model never approves a larger model's work. Use Python and a separate session of the same size, after the user says yes.
+- Do not run the same test again when its output is already in the report. After a fix, run only the check that failed.
 - At most 2 verification rounds per piece of work. After that, report the open issue to the user instead of looping.
 - Never trust one tool's claim alone when it matters. Measure it a second way.
 - Before you report a result, compare it with the source files yourself.
@@ -61,7 +64,7 @@ Never rewrite the user's own titles or texts. Suggest changes and give the reaso
 
 ## 6. Always ask first
 
-These wait for a clear yes from the user, every time:
+These wait for a clear yes from the user:
 
 - Spending money or credits: {{PAID_SERVICES}}
 - Publishing or sending anything: {{PUBLISH_TARGETS}}
@@ -70,6 +73,8 @@ These wait for a clear yes from the user, every time:
 - Using the large Claude model
 - Installing any tool
 - Giving a technical job to {{IMAGE_AND_DESIGN_TOOL}} because Claude's usage limit is not enough
+
+After a yes, start the next stage without asking again and stop only at the next gate that belongs to the user. For a long job, list the downloads, credits and tools you can foresee, with amounts, and ask once at the start. That yes covers only what is on the list. Publishing, permanent deletion, the final version, using the large Claude model and a technical job for {{IMAGE_AND_DESIGN_TOOL}} are asked every time. Do not close programs or processes you did not start, and ask before starting heavy work while the user is on the computer.
 
 Never type, ask for or store a password. Every sign-in and phone approval stays with the user.
 
@@ -81,9 +86,9 @@ Every decision you make on the user's behalf goes into `{{DECISIONS_FILE_PATH}}`
 
 When a rule changes, change it everywhere it is written in the same job: this file, the brief and rule files, and the checker script. Then run the checker's self-test, if it has one, and tell the user what changed.
 
-## 9. Handoff at about 80 percent
+## 9. Handoff at about 25 percent
 
-When the context window is about 80 percent full:
+When the context window is about 25 percent full (set for a 1 million token window; choose your own level for a smaller one), or when the job is finished, whichever comes first:
 
 1. Stop starting new work.
 2. Update `{{HANDOFF_NOTE_PATH}}` from `{{HANDOFF_TEMPLATE_PATH}}`.
@@ -91,6 +96,8 @@ When the context window is about 80 percent full:
 4. Check the note with a script if you have one (sections filled, no placeholders, listed files exist and are unchanged, every decision has a reason).
 5. Check the small model's summary against the source files.
 6. Tell the user the note is ready and which gate the next conversation starts from.
+
+One job per conversation. Do not compact the old conversation and carry on in it.
 
 ## 10. Claude Code and Codex on the same project
 

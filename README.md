@@ -62,14 +62,14 @@ This repository is meant to be used, not only read. Clone it, make a folder for 
 
 Claude asks before installing anything and never handles your passwords. Every sign-in stays with you.
 
-**Contents:** [Try it](#try-it-measure-a-draft-with-python) · [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v120) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+**Contents:** [Try it](#try-it-measure-a-draft-with-python) · [Build your own](#build-your-own-setup) · [See it in action](#see-it-in-action) · [What's new](#whats-new-in-v130) · [Why](#why-this-exists) · [Where the tokens are saved](#where-the-tokens-are-saved) · [The team](#the-team) · [What makes it different](#what-makes-it-different) · [How one job flows](#how-one-job-flows) · [The seven rules](#the-seven-rules) · [Which model for which stage](#which-model-for-which-stage) · [Hand over to a new conversation](#hand-over-to-a-new-conversation) · [Pitfalls and fixes](#pitfalls-and-fixes) · [Guides](#guides) · [Examples](#examples) · [Where else this fits](#where-else-this-fits) · [Docs](#docs) · [Requirements](#requirements) · [Setup check](#setup-check-on-first-run) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation-illustrative) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
 ## See it in action
 
 One job, start to finish: you ask for a short research summary of five files.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#4D1C2C","primaryTextColor":"#C7B3A3","primaryBorderColor":"#A3787B","lineColor":"#A3787B","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#4D1C2C","secondaryColor":"#4D1C2C","tertiaryColor":"#1D0C15","clusterBkg":"#1D0C15","clusterBorder":"#A3787B","titleColor":"#C7B3A3"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#4D1C2C","primaryTextColor":"#C7B3A3","primaryBorderColor":"#A3787B","lineColor":"#A3787B","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#4D1C2C","secondaryColor":"#4D1C2C","tertiaryColor":"#1D0C15","clusterBkg":"#1D0C15","clusterBorder":"#A3787B","titleColor":"#C7B3A3","signalTextColor":"#9A6C70"}}}%%
 sequenceDiagram
     participant User
     participant Claude
@@ -123,11 +123,14 @@ RESULT: 2 passed, 2 failed
 | Findings list | Gemini through `agy` | The manager, against the source files | Each finding matched to a passage in its file |
 | Final summary | The manager, from the checked parts | You | Your yes |
 
-## What's new in v1.2.0
+## What's new in v1.3.0
 
-- **ChatGPT and Codex are kept for images and design.** They make images, covers and design work, suggest ideas for titles or cover text, read a written script to give ideas or a second opinion on it, and do a second research pass only when the Gemini result is not good enough. They never read or write code, and never check, score or approve. Claude writes all code. A technical job goes to Codex only when Claude's usage limit is not enough, and the manager asks you every time. See [Guide 01](guides/01-the-manager-and-the-team.md).
-- **Reading files, scanning, summaries and the first drafts that come from that reading go to Gemini.** They are never given to ChatGPT or Codex. Everyday drafting stays with the mid-size Claude model. The small Claude model keeps the mechanical work and steps in when Gemini is silent or the material is private. The split is set out in [Guide 04](guides/04-choosing-the-model-per-stage-and-controlling-cost.md).
-- **Claude Code and Codex can work on the same project.** [Guide 07](guides/07-memory-and-handing-over-to-a-new-conversation.md) has the rules for sharing a project folder, and the new script [starter/recent_sessions.py](starter/recent_sessions.py) shows each tool what was recently discussed in the other. `CLAUDE.md.template` has a section for it.
+- **Hand over at about 25 percent, not 80.** On a 1 million token context window, a new conversation starts at about 25 percent or when the job is finished, whichever comes first, and every job gets its own conversation. [Guide 07](guides/07-memory-and-handing-over-to-a-new-conversation.md) explains why, and how to choose a level for a smaller window.
+- **A smaller model never approves a larger model's work.** Python and a separate session of the same size check it, after your yes. The same test is not run twice, and after a fix only the failed check runs again. See [Guide 03](guides/03-verification.md).
+- **Fewer questions, same gates.** After your yes the next stage starts at once, and the permissions a long job can foresee needing (downloads, credits, tools) are listed and asked for once at the start. Publishing, permanent deletion, the final version, using the large model and technical jobs for Codex are still asked every time. See [Guide 05](guides/05-gates-and-human-approval.md).
+- **Safer unattended work.** A long job gets a limited number of retries, and the manager never closes a program it did not start. See [Guide 06](guides/06-parallel-work-and-its-limits.md) for retries and [Guide 05](guides/05-gates-and-human-approval.md) for programs.
+
+If you already copied the starter files, compare your `CLAUDE.md`, `team.md` and `stage-gates.md` with the new versions.
 
 Earlier versions: see the GitHub Releases page.
 
@@ -159,7 +162,7 @@ No percentages here, because the saving depends on your jobs. These are the mech
 | Python does the measuring | A model reading a draft again just to count, compare or look for a missing file |
 | Gemini drafts summaries; a small model drafts handoffs | The large model spending its context on summarizing |
 | The large model only touches lasting output | The large model being used for everyday drafts and checks |
-| Handoffs at about 80 percent keep each context small | One endless conversation that grows slow and forgetful |
+| Handoffs at about 25 percent keep each context small | One endless conversation that grows slow and forgetful |
 | Briefs and rule files carry the instructions | Explaining the same rules again in every message |
 | Two verification rounds at most | Fix and check loops that never end |
 
@@ -176,8 +179,8 @@ The manager is Claude Code. Each member has one job and one thing it never does.
 | **NotebookLM** | Transcripts, summaries, answering questions about long sources | Stands in for the source: its summaries are labelled as summaries | Low: covered by your Google account | MCP tools such as `notebook_list`, `notebook_get`, `notebook_query` |
 | **Python** | Every measurable check: counts, lengths, durations, sizes, colours, missing files | Judges taste or visual similarity | Free, runs on your machine | Small scripts in the project, for example `python check.py draft.txt` |
 | **Small Claude model** | Mechanical work, handoff summaries, sampling; takes over reading when Gemini is silent or the material is private | Lasting or creative output | Lowest of the Claude models | A sub-agent started by the manager |
-| **Mid-size Claude model** | Everyday work, and checks that Python cannot do | Approves its own work | Medium | A sub-agent started by the manager |
-| **Large Claude model** | Lasting output: a kit, a master prompt, final creative writing, repo text | Runs without your approval | Highest | Only after you say yes |
+| **Mid-size Claude model** | Everyday work, and checks that Python cannot do | Approves its own work or the large model's work | Medium | A sub-agent started by the manager |
+| **Large Claude model** | Lasting output: a kit, a master prompt, final creative writing, repo text; a separate session checks such output | Runs without your approval; checks work it wrote itself | Highest | Only after you say yes |
 | **You** | Decisions, approvals, taste, sign-ins | Nothing is decided without you | Your time, kept for the moments that need it | The chat |
 
 Three words used a lot below:
@@ -196,6 +199,7 @@ These are the author's own rules. None of them depends on the kind of work:
 
 - **The producer is never the checker.** Whatever a cheap agent makes is checked by someone else: Python first, then a mid-size Claude model only for what Python cannot measure.
 - **Models never approve each other.** A checkmark comes only from the output of check code. An item the manager compared with its source is labelled "checked against the source", and anything else stays "unverified".
+- **A smaller model never approves a larger model's work.** Work by the large model is checked by Python and by a separate session of the same size, which also needs your yes.
 - **Two verification rounds at most.** After two rounds, the remaining issue goes to you as a short report instead of another loop.
 - **Three minutes, then move on.** If a sub-agent gives no output within 3 minutes, the same job goes to another agent in parallel instead of waiting. Jobs that are expected to run longer, such as long media pieces, are limited by their print timeout instead.
 - **Rules live in files.** Every brief names its rule file. The agent reports every change with the rule behind it, and when no rule exists it stops and asks.
@@ -203,7 +207,7 @@ These are the author's own rules. None of them depends on the kind of work:
 - **Searching goes to Gemini first.** Web searches and deep searches for sources, facts, dates, objects and photos are run by Gemini. The manager checks the addresses and writes up the result; it searches itself only when Gemini finds nothing. Search wording never contains private material.
 - **ChatGPT and Codex are saved for images and design.** In the author's plan, images and Codex draw from the same usage limit, so that limit is not spent on reading files, summaries, first drafts or code. They may read a written script to give ideas or a second opinion on it. Claude writes all code, and a technical job moves to Codex only when Claude's limit is not enough and you have said yes to that job.
 - **Private stays private.** Personal material is never given to Gemini or ChatGPT. It stays with Claude.
-- **Long jobs survive a full context.** Near 80 percent of the context window, the manager hands over to a fresh conversation through a checked note, with the summary drafted by the smallest model.
+- **Long jobs move on early.** At about 25 percent of a 1 million token context window, the manager hands over to a fresh conversation through a checked note, with the summary drafted by the smallest model.
 - **Memory lives in plain files.** Decisions, rules and lessons are kept in markdown notes that every new session reads first.
 - **Irreversible means ask.** Deleting, publishing and spending credits always wait for your yes.
 
@@ -227,13 +231,13 @@ flowchart TD
     ERR["Exit code 2: input problem, fix the file or the rules"]
     FIX["FAIL goes back to the producer, at most 2 rounds"]
     REP["Still open after 2 rounds: short report to you"]
-    MID["Mid-size Claude checks only what Python cannot measure, otherwise unverified"]
+    MID["Mid-size Claude checks only what Python cannot measure; a separate large session does this for large model work; otherwise unverified"]
     SRC["Manager compares the result with the source files"]
     ASK["Always ask first: spending, publishing, deletion, final version, large model, installing, a technical job to Codex"]
     YOU{"You decide: approve, change or drop"}
-    OUT["Approved output, then the next stage"]
+    OUT["Approved output: the next stage starts at once, without asking again"]
     DEC["Decisions file: one line per decision with its reason"]
-    HND["handoff-note.md at about 80 percent context"]
+    HND["handoff-note.md at about 25 percent context or when the job ends, then a new conversation"]
 
     IN --> MGR
     CFG --> MGR
@@ -281,9 +285,9 @@ In words:
 3. Gemini does the wide reading and the first drafts from it, with at most two parallel jobs at a time. The small Claude model does the mechanical work and takes over a reading job when Gemini is silent. Images and design work go to ChatGPT and Codex.
 4. Python measures everything that can be measured and prints PASS or FAIL. The starter checker reads text files only, so images, design work and ideas skip it and go to step 6.
 5. A check that does not pass goes back for a fix, at most twice. After that, it comes to you as a report.
-6. A mid-size Claude model checks only what Python cannot measure.
+6. A mid-size Claude model checks only what Python cannot measure. For work by the large model, a separate large session does this step.
 7. The manager compares the result with the source files.
-8. You decide: approve, change, or drop.
+8. You decide: approve, change, or drop. After a yes, the next stage starts without asking again, up to the next gate that is yours.
 
 ## The seven rules
 
@@ -295,7 +299,7 @@ Each rule comes with the reason it exists. The guides go further, with steps and
 2. **Producer is never the checker.** Someone other than the maker checks the work.
    *Why:* a model that produced a wrong statement tends to read past it again when it checks its own work. A second pair of eyes, or better a script, sees what the maker cannot. ([Guide 03](guides/03-verification.md))
 
-3. **Python before opinion.** Everything measurable is measured by code. A mid-size model checks only what code cannot measure.
+3. **Python before opinion.** Everything measurable is measured by code. A mid-size model checks only what code cannot measure; work by the large model goes to a separate large session instead.
    *Why:* code gives the same answer every time and cannot be talked into a pass. The author once saw an analysis tool report sound that an audio measurement showed was not there; a number settles that kind of question at once. ([Guide 03](guides/03-verification.md))
 
 4. **No model approves another.** Checkmarks come from check code. No code means "unverified".
@@ -324,13 +328,14 @@ Each rule comes with the reason it exists. The guides go further, with steps and
 | Everyday work, and checks Python cannot do | Mid-size Claude model | No |
 | Anything measurable | Python | No |
 | Lasting output: a kit, a master prompt, final creative writing, repo text | Large Claude model | **Yes, always** |
+| Checking lasting output, after Python | A separate large Claude session that did not write it | **Yes, always** |
 | Spending credits or money, publishing, permanent deletion, final output | You decide, the manager carries it out | **Yes, always** |
 
 A master prompt, mentioned above, is a long instruction file that holds all the rules for one kind of output and is reused every time. When the manager wants to use the large model, it says what for and why the mid model is not enough, then waits. [Guide 04](guides/04-choosing-the-model-per-stage-and-controlling-cost.md) covers cost control in depth.
 
 ## Hand over to a new conversation
 
-Long jobs fill the context window, which is the amount of text a model can keep in view at once. Around 80 percent full, the manager stops and hands over to a fresh conversation instead of pushing on.
+Long jobs fill the context window, which is the amount of text a model can keep in view at once. At about 25 percent of a 1 million token window, or when the job is finished, whichever comes first, the manager stops and hands over to a fresh conversation instead of pushing on. With a smaller window, choose your own level ([Guide 07](guides/07-memory-and-handing-over-to-a-new-conversation.md) explains how).
 
 1. The current session updates one handoff note: what is done, what is half done, what waits for your approval, decisions made and why, which files changed, and what is still running in the background.
 2. The smallest Claude model drafts the conversation summary, so the large model's context and cost are not spent on summarizing.
@@ -359,7 +364,7 @@ Each line is a rule the setup now follows, with the reason behind it. The full l
 | A job needs facts, sources or photos from the web | Send the search to Gemini first; check the addresses it returns; search yourself only if it finds nothing | The author finds Google's search better for this, the search itself runs outside the main session so only the short result comes back, and the large model should not spend its limit on hunts |
 | A sub-agent goes quiet | After 3 minutes, give the same job to another agent in parallel | Waiting on a silent job blocks the whole line |
 | A rule changes | Change the instruction file and its checker in the same job, then run the checker's self-test | A checker that lags behind keeps passing drafts that break the new rule |
-| The conversation is getting full | Hand over at about 80 percent with a checked note | A crowded context makes the session slow and forgetful |
+| The conversation reaches the handoff level | Hand over at about 25 percent with a checked note | A crowded context makes the session slow and forgetful |
 
 ## Guides
 
@@ -373,7 +378,7 @@ The main body of the playbook. Read them in order the first time; later, jump to
 | [04. Choosing the model per stage and controlling cost](guides/04-choosing-the-model-per-stage-and-controlling-cost.md) | Cheap agents read first, the 3 minute rule, when the large model is worth it, private data stays home |
 | [05. Gates and human approval](guides/05-gates-and-human-approval.md) | Stages, gates, and what always stays with the human |
 | [06. Parallel work and its limits](guides/06-parallel-work-and-its-limits.md) | Two jobs at a time, staggered starts, unique output names, cutting large inputs, timeouts |
-| [07. Memory and handing over to a new conversation](guides/07-memory-and-handing-over-to-a-new-conversation.md) | Plain markdown memory, the decisions file, the 80 percent rule, a checked handoff note, using Claude Code and Codex on the same project |
+| [07. Memory and handing over to a new conversation](guides/07-memory-and-handing-over-to-a-new-conversation.md) | Plain markdown memory, the decisions file, the 25 percent rule, a checked handoff note, using Claude Code and Codex on the same project |
 | [08. Reading and research pipeline](guides/08-reading-and-research-pipeline.md) | Wide reading by cheap agents, NotebookLM summaries, reports checked against sources |
 | [09. Build your own setup, step by step](guides/09-build-your-own-setup.md) | Ordered steps and a bootstrap prompt: Claude asks what you have and builds your own files from `starter/` |
 
@@ -452,7 +457,7 @@ Two more checks are yours to run, or to ask Claude for:
 - "Summarize these five files. Gemini reads, at most two jobs at a time, Python measures the draft, and you check every finding against its file."
 - "Write a brief for a sub-agent that compares these two reports. Use the agent brief template and name the rule file."
 - "Make a stage and gate checklist for this job. Two verification rounds at most."
-- "We are near 80 percent context. Write the handoff note and let the smallest model draft the summary."
+- "We are near 25 percent context. Write the handoff note and let the smallest model draft the summary."
 - "Run starter/recent_sessions.py for this project and tell me what was discussed in the other tool. Do not take anything over."
 - "Which of these checks can Python do, and which need a model? Mark the rest unverified."
 

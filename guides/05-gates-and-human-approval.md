@@ -34,12 +34,15 @@ A good gate names who answers it: Python when it can be measured, a mid-size Cla
 
 1. **Write the stages.** One output each. If a stage has two outputs, it is two stages.
 2. **Write one gate per stage** as a yes or no question.
-3. **Name the verifier** for each gate: Python, mid-size model or you.
+3. **Name the verifier** for each gate: Python, mid-size model or you. For work by the large model, a separate large session takes the place of the mid-size model.
 4. **Mark the user gates.** Any stage that spends, publishes, deletes, finalizes, uses the large model or hands a technical job to Codex is marked "waiting for user" from the start.
 5. **Run stage by stage.** The manager does not start stage N+1 before gate N has passed. If you ask to skip ahead, the manager tells you which gate is still open.
 6. **Count rounds.** Each gate allows at most two verification rounds. After round 2, the manager writes a short report and you decide.
 7. **Record decisions.** Every decision the manager makes on your behalf, such as choosing between two equal options, goes into the decisions file as one line with its reason ([Guide 07](07-memory-and-handing-over-to-a-new-conversation.md)).
-8. **Ask clearly at user gates.** One question, with what will happen, what it costs and whether it can be undone.
+8. **After a yes, move on.** The next stage starts without asking again. The manager stops only at the next gate that is yours. A yes to one gate never covers publishing or deleting at a later one, and it covers later spending only when that was on the list in step 9.
+9. **Collect the permissions you can foresee.** For a long job, the manager lists what it will need (downloads, credits, tools, with amounts) and asks once at the start of the job, not piece by piece. A yes covers exactly what is on the list, up to the amounts given. Publishing, permanent deletion, the final version, using the large model and a technical job for Codex are still asked at their own moment, and so is anything outside the list.
+10. **Leave other programs alone.** The manager does not close a program or process it did not start, and asks before starting heavy work on a computer you are using.
+11. **Ask clearly at user gates.** One question, with what will happen, what it costs and whether it can be undone.
 
 ## How a user gate question looks (illustrative)
 

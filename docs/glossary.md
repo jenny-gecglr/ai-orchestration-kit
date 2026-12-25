@@ -38,7 +38,7 @@ Plain explanations of the terms used in this playbook, in alphabetical order.
 
 **Handoff note.** A short file that carries a job from one conversation to the next: what is done, what is open, what waits for approval, decisions with reasons, files, and the next step. See [starter/handoff-note.md](../starter/handoff-note.md).
 
-**Large, mid-size and small model.** The three sizes of Claude model used in this playbook. Small is cheapest and fastest, for mechanical work; mid-size is for everyday work and checks; large is the most capable and the most expensive, for lasting output only.
+**Large, mid-size and small model.** The three sizes of Claude model used in this playbook. Small is cheapest and fastest, for mechanical work; mid-size is for everyday work and checks; large is the most capable and the most expensive, for writing lasting output and, in a separate session, checking it.
 
 **Lasting output.** Work you will keep and reuse: a kit, a master prompt, final creative writing, repository text. The only kind of work the large model gets.
 

@@ -14,8 +14,8 @@ How to fill it in:
 |---|---|---|---|---|---|
 | Claude Code (manager) | Splits jobs, writes briefs, tracks gates, final check against the source | Decides for me; spends, publishes or deletes without asking | Yes | This session | {{MY_CLAUDE_PLAN}} |
 | Small Claude model | Mechanical work, handoff summaries; takes over reading when Gemini is silent or the material is private | Lasting or creative output | Yes | Sub-agent | {{...}} |
-| Mid-size Claude model | Everyday work, code included, checks Python cannot do | Approves its own work | Yes | Sub-agent | {{...}} |
-| Large Claude model | Lasting output only | Runs without my yes | Yes | Sub-agent, after I approve | {{...}} |
+| Mid-size Claude model | Everyday work, code included, checks Python cannot do | Approves its own work or the large model's work | Yes | Sub-agent | {{...}} |
+| Large Claude model | Lasting output only; a separate session checks it | Runs without my yes; checks work it wrote itself | Yes | Sub-agent, after I approve | {{...}} |
 | Gemini | Wide reading of files, images, media; summaries and first drafts; every web search and deep search | Check, score or approve | No | `agy -p "task" --add-dir <folder> --print-timeout 600s` | {{...}} |
 | ChatGPT (images) | Images and covers from a brief and reference images | Check, score or approve | No | ChatGPT in Chrome | {{...}} |
 | ChatGPT through Codex | Design work, idea lists for titles or cover text, ideas or a second opinion on a written script (a text, not code), a second research pass when the Gemini result is not good enough | Read files in bulk, summarize or write first drafts; read or write code (only exception: a technical job when Claude's usage limit is not enough, after I say yes to that job); check, score or approve | No | `codex exec --skip-git-repo-check -m {{MODEL}} "task"` | {{...}} |

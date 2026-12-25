@@ -66,7 +66,8 @@ BOOTSTRAP: build my own AI team setup from the playbook.
 
 4. In my current project folder, create:
    - CLAUDE.md from starter/CLAUDE.md.template, with every {{PLACEHOLDER}}
-     filled from my answers, and lines for tools I do not have removed;
+     filled from my answers, lines for tools I do not have removed, and
+     the handoff level in section 9 set for the size of my context window;
    - team.md from starter/team.md, only with tools I have;
    - briefs/agent-brief.md from starter/agent-brief.md;
    - stage-gates.md from starter/stage-gates.md;
@@ -85,7 +86,9 @@ BOOTSTRAP: build my own AI team setup from the playbook.
    passes. Show me the raw output.
 
 6. Propose the first small job: its stages, one gate per stage, who does
-   each stage and who checks it. Wait for my yes before starting it.
+   each stage and who checks it. Wait for my yes. Then write
+   the plan into stage-gates.md and tell me to open a new conversation
+   in this folder for it.
 ```
 
 What to expect: Claude asks you questions, tells you which tools it found, lists the files it wants to create and waits for your yes. Nothing is installed and no password is typed.
@@ -102,7 +105,9 @@ Change anything that is wrong yourself, or ask Claude to change it.
 
 ### Step 6. Run the first small job
 
-Pick something small with a clear result, for example "summarize these three files in 200 words". Watch for the pattern:
+Open a new conversation in your project folder. It reads the new `CLAUDE.md` from the start, and it follows the rule of one job per conversation ([Guide 07](07-memory-and-handing-over-to-a-new-conversation.md)).
+
+Ask Claude to run the job planned in `stage-gates.md`. A good first job is small with a clear result, for example "summarize these three files in 200 words". Watch for the pattern:
 
 1. Claude writes a brief from `briefs/agent-brief.md`.
 2. A cheap member reads and drafts.

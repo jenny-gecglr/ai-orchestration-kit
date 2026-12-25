@@ -10,7 +10,7 @@ Six rules, used together:
 
 1. **The producer is never the checker.** Whatever a member makes is checked by someone else.
 2. **Python first.** Everything that can be counted, compared or looked up is measured by code.
-3. **A mid-size model only for the rest.** A mid-size Claude model checks only what code cannot measure, such as whether a sentence says what the source says.
+3. **A mid-size model only for the rest.** A mid-size Claude model checks only what code cannot measure, such as whether a sentence says what the source says. Work written by the large model is the exception: a separate session of the same size checks it.
 4. **No model approves another.** A checkmark comes only from the output of check code. With no code, the item is marked "unverified".
 5. **Two rounds at most.** A piece of work gets at most two verification rounds. After that, the open issue goes to you as a short report.
 6. **Never trust one tool's claim alone.** When something matters, measure it a second way.
@@ -27,7 +27,7 @@ flowchart TD
     R -- "yes" --> X["Back to the producer<br/>with the FAIL lines"]
     X --> O
     R -- "no, round 2 is used" --> U["Short report to you"]
-    P -- "PASS" --> M["Mid-size Claude:<br/>only what Python cannot measure"]
+    P -- "PASS" --> M["Mid-size Claude, or a separate<br/>large session for large model work:<br/>only what Python cannot measure"]
     M --> S["Manager: compare with the source"]
     S --> V{"Every item has a check?"}
     V -- "yes" --> Y["Marked checked"]
@@ -55,7 +55,7 @@ flowchart TD
 | Durations, counts per group, totals that must match | Taste |
 | Whether two numbers that must be equal are equal | Meaning |
 
-The left column is Python's job. The right column goes to a mid-size Claude model and then the manager, and anything still open is marked "unverified" for you.
+The left column is Python's job. The right column goes to a mid-size Claude model (a separate large session for work by the large model) and then the manager, and anything still open is marked "unverified" for you.
 
 ## How it works
 
@@ -68,17 +68,23 @@ The left column is Python's job. The right column goes to a mid-size Claude mode
 
    It prints the raw numbers, then one PASS or FAIL line per rule, and exits with 0 (all pass), 1 (something does not pass) or 2 (input problem).
 3. **Round 1.** Run the checks. If any line says FAIL, send the FAIL lines back to the producer, not your own rewrite.
-4. **Round 2.** Run the checks again on the new version. If something still does not pass, stop. Write a short report: what is still open, what was tried, and the choices (fix by hand, accept, drop). The decision is yours.
-5. **Model check for what is left.** A mid-size Claude model gets a brief listing only the unmeasurable questions, for example "does each finding match a passage in its source file? Quote the passage."
+4. **Round 2.** Run the checks that failed again on the new version. A script that measures everything in one run, such as `check_numbers.py`, is simply run again. If something still does not pass, stop. Write a short report: what is still open, what was tried, and the choices (fix by hand, accept, drop). The decision is yours.
+5. **Model check for what is left.** A mid-size Claude model (for work by the large model, a separate large session) gets a brief listing only the unmeasurable questions, for example "does each finding match a passage in its source file? Quote the passage."
 6. **Manager's own comparison.** The manager opens the sources and compares. This is the main session's only reading job: the final check.
 7. **Label honestly.** Every item ends as "checked" (with the code or comparison that proves it) or "unverified" (with the reason).
+
+## Who may check whom, and when to stop
+
+- **A smaller model never approves a larger model's work.** It can miss what the larger one got wrong. Work by the large model is checked by Python and by a separate session of the same size that did not write it, after you say yes to that session. A smaller model may read along, but its reading is not a check.
+- **Do not run the same test twice.** When a report contains the output of the check code, the manager does not run the same test again just to be sure. Measuring an important claim a second way is a different test, and it stays.
+- **After a fix, run only the check that failed.** A new full round for one small fix costs time and tokens.
 
 ## Gates
 
 | Gate | Verified by | Pass when |
 |---|---|---|
 | Measurable rules | Python | Every line PASS |
-| Unmeasurable rules | Mid-size Claude model | Each answer quotes the source |
+| Unmeasurable rules | Mid-size Claude model; for work by the large model, a separate large session | Each answer quotes the source |
 | Final comparison | Manager | No claim without a source passage |
 | Open items | You | You decided on each "unverified" item |
 
@@ -107,7 +113,7 @@ Nothing in this table is checked by the member that produced it.
 
 ## Evidence from the author's work
 
-The author uses this order on every job: Python first, a mid-size Claude model only for the rest, at most two rounds, and "unverified" for anything without check code. When generating images that had to match real technical drawings, the author learned that Python can confirm the set is complete (files, names, counts, no missing source rows) but cannot judge likeness, so a side-by-side comparison goes into the report for a person to look at. The sibling repository [ai-image-video-checks-kit](https://github.com/jenny-gecglr/ai-image-video-checks-kit) shows how far measurement can go on generated media.
+The author uses this order on every job: Python first, a mid-size Claude model only for the rest (a separate large session when the large model did the work), at most two rounds, and "unverified" for anything without check code. When generating images that had to match real technical drawings, the author learned that Python can confirm the set is complete (files, names, counts, no missing source rows) but cannot judge likeness, so a side-by-side comparison goes into the report for a person to look at. The sibling repository [ai-image-video-checks-kit](https://github.com/jenny-gecglr/ai-image-video-checks-kit) shows how far measurement can go on generated media.
 
 ## Prompts you can copy
 

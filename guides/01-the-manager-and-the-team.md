@@ -19,8 +19,8 @@ Every member gets two things in writing: **what it does** and **what it never do
 | Long source reader | NotebookLM through MCP | Transcripts, summaries of long documents, answers about a source | Stands in for the source; its summaries are labelled as summaries |
 | Drawer and designer | ChatGPT in Chrome, and ChatGPT through the Codex CLI | Images and covers from a brief and reference images, design work, idea lists for titles or cover text, ideas or a second opinion on a written script (a text, not code), a second research pass when the Gemini result is not good enough | Reads files in bulk, summarizes or writes first drafts; reads or writes code; checks, scores or approves anything |
 | Mechanic | The smallest Claude model | Renaming, moving, formatting, sampling, handoff summaries; takes over a reading job when Gemini is silent or the material is private | Lasting or creative output |
-| Everyday worker and checker | A mid-size Claude model | Normal work, code included, and the checks that code cannot do | Approves its own work |
-| Specialist | The largest Claude model | Lasting output: a kit, a master prompt, final creative writing, repository text | Runs without your yes |
+| Everyday worker and checker | A mid-size Claude model | Normal work, code included, and the checks that code cannot do | Approves its own work or the large model's work |
+| Specialist | The largest Claude model | Lasting output: a kit, a master prompt, final creative writing, repository text; a separate session checks such output | Runs without your yes; checks work it wrote itself |
 | Measurer | Python | Counts, lengths, durations, sizes, colours, missing files | Judges meaning, taste or visual similarity |
 | Owner | You | Decisions, approvals, taste, sign-ins | Nothing is decided without you |
 

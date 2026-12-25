@@ -43,9 +43,9 @@ flowchart TD
 | 0 | Study a reference video | Gemini watches local pieces; small Claude model samples frames; ffmpeg measures audio | The report agrees with frames and audio measurements | Python and ffmpeg, then a mid-size model | [03 Verification](../guides/03-verification.md), [06 Parallel work](../guides/06-parallel-work-and-its-limits.md) |
 | 1 | Idea card | Claude | The author approves the title, cover text and promise | Author | [05 Gates](../guides/05-gates-and-human-approval.md) |
 | 2 | Hook | Claude | The author says the hook is approved; the approved hook is copied into the script word for word | Author | [03 Verification](../guides/03-verification.md) |
-| 3 | Script | Claude; the large model only for final creative writing, and only after approval | Length, word counts, repetition rules pass | Python | [04 Model per stage](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
-| 4 | Check | Python, then a mid-size model for what Python cannot measure | All measurable rules PASS, at most 2 rounds | Python | [03 Verification](../guides/03-verification.md) |
-| 5 | Originality check | Python and a mid-size model | No sentence copied or translated from the reference | Python | [03 Verification](../guides/03-verification.md) |
+| 3 | Script | Claude; the large model only for final creative writing, and only after approval (the kit's rule is to ask every time; here the author chose to give one standing approval for script writing) | Length, word counts, repetition rules pass | Python | [04 Model per stage](../guides/04-choosing-the-model-per-stage-and-controlling-cost.md) |
+| 4 | Check | Python, then a mid-size model for what Python cannot measure (a separate large session if the large model wrote the script) | All measurable rules PASS, at most 2 rounds | Python | [03 Verification](../guides/03-verification.md) |
+| 5 | Originality check | Python and the same checker as in stage 4 | No sentence copied or translated from the reference | Python | [03 Verification](../guides/03-verification.md) |
 | 6 | Description | Claude | The first line is the title and the section timeline is present | Python | [02 Brief](../guides/02-delegating-with-a-brief.md) |
 | 7 | Voice-over | A text to speech (TTS) service | Word-level timestamps saved; price shown before spending | Python; author approves the spend | [05 Gates](../guides/05-gates-and-human-approval.md) |
 | 8 | Image prompts | Claude | One numbered, time-labelled list; the total of the times equals the audio duration | Python | [03 Verification](../guides/03-verification.md) |
@@ -56,7 +56,7 @@ flowchart TD
 | 13 | Publish package and cover | Claude writes; ChatGPT in Chrome draws the cover | Cover measurements and the hand test pass | Python, then author | [03 Verification](../guides/03-verification.md) |
 | 14 | Post-publish review | Manager | Notes and decisions written down | Python memory check | [07 Memory](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
 
-Throughout: every decision made on the author's behalf goes into the decisions file with its reason, and around 80 percent context the job moves to a new conversation through a checked handoff note ([Guide 07](../guides/07-memory-and-handing-over-to-a-new-conversation.md)).
+Throughout: every decision made on the author's behalf goes into the decisions file with its reason, and around 25 percent context the job moves to a new conversation through a checked handoff note ([Guide 07](../guides/07-memory-and-handing-over-to-a-new-conversation.md)).
 
 ## Stage 0 in detail: Gemini watches a local video
 

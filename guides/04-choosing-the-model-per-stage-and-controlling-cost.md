@@ -34,6 +34,7 @@ And one boundary that is not about cost: **private material never leaves.** Pers
 | Measuring | Python | No | `python starter/check_numbers.py ...` |
 | Everyday drafting and checks Python cannot do | Mid-size Claude model | No | "Check each finding against its source, quote the passage" |
 | Lasting output | Large Claude model | **Yes** | "Write the final master prompt from these approved rules" |
+| Checking lasting output, after Python | A separate large Claude session that did not write it | **Yes** | "Check this rule file against the approved rules list, quote the rule for each finding" |
 | Spending credits or money | You decide, the manager carries out | **Yes** | |
 
 ## How it works

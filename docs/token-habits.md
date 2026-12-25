@@ -46,7 +46,7 @@ Tokens are the units AI services count and charge for. Every word a model reads 
 
 | Habit | Mechanism | Guide |
 |---|---|---|
-| Hand over at about 80 percent context | Each conversation stays small; a full one grows slow and forgetful | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
+| Hand over at about 25 percent context, or when the job is finished | Each conversation stays small; a full one grows slow and forgetful | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
 | Start each new conversation from the handoff note and the decisions file | The new session reads a short checked note instead of being told everything again | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
 | Write decisions down once, with the reason | The same question is not argued again in the next session | [07](../guides/07-memory-and-handing-over-to-a-new-conversation.md) |
 

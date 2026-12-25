@@ -6,11 +6,15 @@
 
 ## The principle
 
-A model remembers only what is in its current conversation. The **context window** is the amount of text it can keep in view at once. As a long job goes on, the window fills, the session becomes slower and starts to lose track of earlier details. The fix has two parts.
+A model remembers only what is in its current conversation. The **context window** is the amount of text it can keep in view at once. As a long job goes on, the window fills, the session becomes slower and starts to lose track of earlier details. The fix has three parts.
 
 **Shared memory in plain files.** Decisions, rules and lessons live in plain markdown notes that every session reads first. The author calls this set of notes a "second brain". The session writes new decisions there before it closes, and a Python check reports what is missing.
 
-**A checked handoff.** Around 80 percent full, the manager stops and hands over to a fresh conversation instead of pushing on.
+**A checked handoff.** At about 25 percent full, or when the job is finished, whichever comes first, the manager stops and hands over to a fresh conversation instead of pushing on.
+
+**One job per conversation.** A new job starts in a new conversation, even when the old one still has room. The handoff opens a clean conversation that reads the note; it does not compact the old one and carry on in it.
+
+**Why 25 percent.** The number is for a window of 1 million tokens, so it means about 250,000 tokens. Everything already in the conversation is read again with each new message, so a long one uses up the plan's limit faster. The author first used 80 percent, which was far too late on a window this size. Going too low does not work either: with the author's instructions and tools loaded, a conversation already starts at a little over 120,000 tokens. On a smaller window, look at how full a new conversation is before any work, and set your level well above that.
 
 ## The files
 
@@ -23,7 +27,7 @@ A model remembers only what is in its current conversation. The **context window
 
 ## The handoff, step by step
 
-1. **Notice the level.** At about 80 percent context, the manager stops starting new work.
+1. **Notice the level.** At about 25 percent context, or when the job is finished, the manager stops starting new work.
 2. **Update the handoff note.** Copy [starter/handoff-note.md](../starter/handoff-note.md) or update the existing one. Sections:
 
    | Section | What goes in |
@@ -106,7 +110,7 @@ Claude Code and Codex each keep their own record of past sessions, and neither r
 
 | Situation | What to do | Why |
 |---|---|---|
-| Context at about 80 percent | Hand over with a checked note | A crowded context makes the session slow and forgetful |
+| Context at about 25 percent | Hand over with a checked note | A crowded context makes the session slow and forgetful |
 | A summary is needed | Let the smallest model draft it, then verify it | Summaries are not lasting output |
 | A note lists a file | Check that it exists and is unchanged since the note | A note that points at a missing or edited file misleads the next session |
 | A rule changes | Change it in every file where it is written, in the same job | An old copy of a rule keeps being followed |
@@ -115,7 +119,7 @@ Claude Code and Codex each keep their own record of past sessions, and neither r
 
 ## Illustrative example: a two-day report job
 
-*Illustrative example, not a record of a real run.* Day one ends at about 80 percent context, after stage 3 of 5.
+*Illustrative example, not a record of a real run.* Day one ends at about 25 percent context, after stage 3 of 5.
 
 ```text
 ## Done
@@ -135,11 +139,11 @@ Day two opens a new conversation, reads the note and the decisions file, checks 
 
 ## Evidence from the author's work
 
-This is the author's own practice on long jobs: a handoff at about 80 percent context, a note with fixed sections, the summary drafted by the smallest Claude model, a script check, and a check of the summary against the source files by the main session. Every decision made on the author's behalf goes into a decisions file with its reason. The author's notes, rules and lessons live in plain markdown that every session reads first.
+This is how the author hands over long jobs: a note with fixed sections, the summary drafted by the smallest Claude model, a script check, and a check of the summary against the source files by the main session. The 25 percent level is the author's current rule and is recent; the first one was 80 percent. Every decision made on the author's behalf goes into a decisions file with its reason. The author's notes, rules and lessons live in plain markdown that every session reads first.
 
 ## Prompts you can copy
 
-- "We are near 80 percent context. Update the handoff note from starter/handoff-note.md. Do not start new work."
+- "We are near 25 percent context. Update the handoff note from starter/handoff-note.md. Do not start new work."
 - "Summarize this conversation for a handoff using only the files listed in the handoff note. Use the smallest model, then check its summary against those files."
 - "Check the handoff note: sections filled, no placeholders, every listed file exists and is unchanged, every decision has a reason."
 - "Start from the handoff note and the decisions file. Tell me the first unfinished gate before you do anything."
